@@ -3,254 +3,465 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DLTSFY — Capture Sheets</title>
-<meta property="og:title" content="Don't Let The Smile Fool You — Capture Sheets">
-<meta property="og:description" content="Post-recording capture sheets for every episode of Don't Let The Smile Fool You.">
+<title>Why I Smiled When I Wanted to Scream — Post-Recording Capture Sheet</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Georgia, serif; background: #f4f4f4; color: #1a1a1a; }
-  .header { background: #1a1a1a; color: #fff; padding: 32px 40px; }
-  .header .label { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #888; margin-bottom: 8px; }
-  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
-  .header .sub { font-size: 13px; color: #aaa; }
-  .content { max-width: 860px; margin: 0 auto; padding: 40px 36px; }
-  .series-section { margin-bottom: 48px; }
-  .series-head { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #fff; padding: 8px 14px; margin-bottom: 20px; }
-  .series-head.beneath { background: #8B0000; }
-  .series-head.guest { background: #1a1a1a; }
-  .series-head.solo { background: #444; }
-  .series-head.detours { background: #2c4a2c; }
-  .series-head.financial { background: #1a3a5c; }
-  .episode-card { background: #fff; border-left: 3px solid #1a1a1a; padding: 18px 20px; margin-bottom: 12px; }
-  .ep-num { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #999; margin-bottom: 6px; }
-  .ep-title { font-size: 18px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; line-height: 1.3; }
-  .ep-meta { font-size: 12px; color: #666; margin-bottom: 10px; }
-  .ep-link { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1a1a1a; text-decoration: none; }
-  .ep-link:hover { text-decoration: underline; }
-  .none-yet { font-size: 13px; color: #999; font-style: italic; padding: 12px 0; }
-  .footer { text-align: center; font-size: 10px; color: #aaa; padding: 40px 20px; letter-spacing: 1px; }
-  hr { border: none; border-top: 2px solid #1a1a1a; margin: 0 0 40px 0; }
-  .tag-new { display: inline-block; background: #2c4a2c; color: #fff; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 2px 7px; margin-left: 8px; vertical-align: middle; }
-  .sort-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 32px; }
-  .sort-bar .sort-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #999; margin-right: 6px; }
-  .sort-btn { font-family: Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px; border: 2px solid #1a1a1a; background: #fff; color: #1a1a1a; cursor: pointer; }
-  .sort-btn.active { background: #1a1a1a; color: #fff; }
-  .ep-date { font-size: 11px; color: #999; margin-bottom: 10px; }
-  .ep-series { display: none; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; background: #444; padding: 2px 7px; margin-right: 8px; }
-  #by-date .ep-series { display: inline-block; }
-  #by-date { display: none; }
+  body { font-family: Georgia, serif; background: #fff; color: #1a1a1a; }
+  .sheet { max-width: 800px; margin: 0 auto; padding: 32px 24px 48px; }
+  .header { border-bottom: 3px solid #1a1a1a; padding-bottom: 20px; margin-bottom: 28px; }
+  .header .label { font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #999; text-transform: uppercase; margin-bottom: 6px; }
+  .header .sublabel { font-size: 10px; color: #bbb; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  .header h1 { font-size: 24px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+  .header .meta { font-size: 13px; color: #666; }
+  .back { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1a1a1a; text-decoration: none; margin-bottom: 18px; }
+  .back:hover { text-decoration: underline; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 28px; }
+  .tab-btn { padding: 7px 14px; font-family: Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; border: 2px solid #1a1a1a; background: #fff; color: #1a1a1a; cursor: pointer; }
+  .tab-btn.active { background: #1a1a1a; color: #fff; }
+  .tab-btn:focus-visible { outline: 3px solid #8B0000; outline-offset: 2px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .print-title { display: none; }
+  .section-head { background: #1a1a1a; color: #fff; padding: 7px 14px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin: 28px 0 16px; }
+  .section-head:first-of-type { margin-top: 0; }
+  .field { margin-bottom: 16px; }
+  .field-label { font-size: 10px; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .field-value { font-size: 14px; line-height: 1.7; background: #f8f8f8; padding: 10px 14px; border-left: 3px solid #1a1a1a; }
+  .field-value p + p { margin-top: 10px; }
+  .field-value ol, .field-value ul { padding-left: 20px; }
+  .field-value li { margin-bottom: 6px; }
+  .field-value.alert { border-left-color: #8B0000; background: #fbf3f3; }
+  .note { font-size: 12px; color: #999; font-style: italic; margin-bottom: 20px; }
+  .clip-card { border-left: 3px solid #1a1a1a; padding: 12px 16px; margin-bottom: 16px; background: #f8f8f8; }
+  .clip-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .clip-num { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #999; }
+  .clip-time { font-size: 12px; font-family: monospace; color: #666; }
+  .clip-label { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .clip-quote { font-size: 13px; font-style: italic; color: #444; margin-bottom: 8px; line-height: 1.6; }
+  .clip-sub { font-size: 11px; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; }
+  .clip-text { font-size: 13px; color: #333; line-height: 1.6; }
+  .clip-card.donot { border-left-color: #8B0000; background: #fbf3f3; }
+  .chapter-row { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #eee; }
+  .chapter-time { font-family: monospace; font-size: 13px; color: #999; min-width: 50px; }
+  .chapter-title { font-size: 14px; line-height: 1.6; }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; font-size: 10px; color: #aaa; letter-spacing: 1px; text-align: center; }
+  @media print {
+    .tabs, .back { display: none; }
+    .tab-panel { display: block !important; page-break-before: always; }
+    .tab-panel:first-of-type { page-break-before: auto; }
+    .print-title { display: block; font-size: 18px; font-weight: 700; border-bottom: 2px solid #1a1a1a; padding-bottom: 6px; margin-bottom: 16px; }
+    .section-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .field-value, .clip-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; page-break-inside: avoid; }
+    .sheet { padding: 0; }
+  }
 </style>
 </head>
 <body>
+<div class="sheet">
+
+<a class="back" href="index.html">← All capture sheets</a>
 
 <div class="header">
-  <div class="label">The Smile Collective</div>
-  <h1>Don't Let The Smile Fool You</h1>
-  <div class="sub">Post-recording capture sheets · One sheet per recorded episode</div>
+  <div class="label">Don't Let The Smile Fool You · Post-Recording Capture Sheet</div>
+  <div class="sublabel">Solo episode · Completed from the raw recording</div>
+  <h1>Why I Smiled When I Wanted to Scream</h1>
+  <div class="meta">Solo · Uche Ofodile · Recorded: [DATE, confirm] · Floor: Presence (primary), Foundation (secondary)</div>
 </div>
 
-<hr>
-
-<div class="content">
-
-  <div class="sort-bar">
-    <span class="sort-label">Sort</span>
-    <button class="sort-btn active" onclick="sortCards(this,'series')">By series</button>
-    <button class="sort-btn" onclick="sortCards(this,'newest')">Newest first</button>
-    <button class="sort-btn" onclick="sortCards(this,'oldest')">Oldest first</button>
-  </div>
-
-  <div id="by-series">
-
-  <!-- BENEATH THE SMILE -->
-  <div class="series-section">
-    <div class="series-head beneath">Beneath the Smile Series</div>
-    <div class="episode-card" data-date="2026-07-01" data-series="Beneath the Smile">
-      <div class="ep-num">Guest · Beneath the Smile Ep 1</div>
-      <div class="ep-title">When Home Is Not Your Sanctuary — Ama Karikari</div>
-      <div class="ep-meta">Guest · Basement floor · Ep 1</div>
-      <div class="ep-date">Added 1 Jul 2026</div>
-      <a class="ep-link" href="ama-karikari.html">Open Capture Sheet →</a>
-    </div>
-  </div>
-
-  <!-- GUEST EPISODES -->
-  <div class="series-section">
-    <div class="series-head guest">Guest Episodes</div>
-
-    <div class="episode-card" data-date="2026-12-13" data-series="Guest">
-      <div class="ep-num">Guest Episode <span class="tag-new">New</span></div>
-      <div class="ep-title">You've Built a Career. Have You Built a Power Network? — Lucy Quist</div>
-      <div class="ep-meta">Guest · Floor: Support (primary), Growth (secondary) · Thumbnail: WHO WILL FIGHT FOR YOU?</div>
-      <div class="ep-date">Added 13 Dec 2026</div>
-      <a class="ep-link" href="lucy-quist-power-network.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-10-25" data-series="Guest">
-      <div class="ep-num">Guest Episode</div>
-      <div class="ep-title">Your Body Doesn't Know You're the CEO — Dr. Ena Tychus</div>
-      <div class="ep-meta">Guest · Floor: Foundation (primary), Support · Thumbnail: Your Body Doesn't Know You're the CEO</div>
-      <div class="ep-date">Added 25 Oct 2026</div>
-      <a class="ep-link" href="ena-tychus.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-07-30" data-series="Guest">
-      <div class="ep-num">Guest Episode</div>
-      <div class="ep-title">You Think You Have Time — Elsie Akinsanya</div>
-      <div class="ep-meta">Guest · Growth + Foundation floor</div>
-      <div class="ep-date">Added 30 Jul 2026</div>
-      <a class="ep-link" href="elsie-akinsanya.html">Open Capture Sheet →</a>
-    </div>
-  </div>
-
-  <!-- SOLO EPISODES -->
-  <div class="series-section">
-    <div class="series-head solo">Solo Episodes</div>
-
-    <div class="episode-card" data-date="2026-12-13" data-series="Solo">
-      <div class="ep-num">Solo Episode <span class="tag-new">New</span></div>
-      <div class="ep-title">What My 85-Year-Old Father Taught Me About Leadership</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Presence (primary), Support (secondary) · Thumbnail: KINDNESS DOESN'T MAKE YOU WEAK · End-of-year episode</div>
-      <div class="ep-date">Added 13 Dec 2026</div>
-      <a class="ep-link" href="what-my-father-taught-me.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-12-10" data-series="Solo">
-      <div class="ep-num">Solo Episode <span class="tag-new">New</span></div>
-      <div class="ep-title">The Year I Stopped Dancing: What a Difficult Year Taught Me</div>
-      <div class="ep-meta">Uche Ofodile · New Year episode · Floor: Recovery (primary), Foundation (secondary) · Thumbnail: WHY DID I STOP DANCING?</div>
-      <div class="ep-date">Added 10 Dec 2026</div>
-      <a class="ep-link" href="stopped-dancing.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-11-14" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">Why I Smiled When I Wanted to Scream</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Presence (primary), Foundation (secondary) · Thumbnail: JUST BE YOURSELF. REALLY?</div>
-      <div class="ep-date">Added 14 Nov 2026</div>
-      <a class="ep-link" href="why-i-smiled.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-11-13" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">Are Successful Women Having a Midlife Crisis?</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Growth (primary), Presence (secondary) · Thumbnail: IS THIS IT? (TBC)</div>
-      <div class="ep-date">Added 13 Nov 2026</div>
-      <a class="ep-link" href="midlife-crisis.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-10-25" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">What Do I Actually Owe Another Woman?</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Presence (primary), Support · Thumbnail: SUPPORT ISN'T AN AUTOMATIC YES</div>
-      <div class="ep-date">Added 25 Oct 2026</div>
-      <a class="ep-link" href="what-do-i-owe-her.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-08-17" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">Nobody Told Me When to Stop Saying Yes (At Work)</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Foundation (primary), Presence (secondary) · Thumbnail: STOP SAYING YES · EP TBC</div>
-      <div class="ep-date">Added 17 Aug 2026</div>
-      <a class="ep-link" href="nobody-told-me-when-to-stop-saying-yes.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-08-17" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">Don't Burn Down the Building. It Was Never About You.</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Foundation + Basement · Thumbnail: When You Take It Personally</div>
-      <div class="ep-date">Added 17 Aug 2026</div>
-      <a class="ep-link" href="when-you-take-it-personally.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-08-09" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">Why We Mistake Seriousness for Leadership</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Foundation + Recovery + Presence</div>
-      <div class="ep-date">Added 9 Aug 2026</div>
-      <a class="ep-link" href="joy-is-a-leadership-strategy.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-07-19" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">Apparently, I Had Terms and Conditions</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Presence</div>
-      <div class="ep-date">Added 19 Jul 2026</div>
-      <a class="ep-link" href="apparently-terms-and-conditions.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-07-01" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">I Thought I Knew What Being a Role Model Meant</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Presence</div>
-      <div class="ep-date">Added 1 Jul 2026</div>
-      <a class="ep-link" href="role-modeling.html">Open Capture Sheet →</a>
-    </div>
-
-  </div>
-
-  <!-- DETOURS -->
-  <div class="series-section">
-    <div class="series-head detours">Detours Series</div>
-
-    <div class="episode-card" data-date="2026-08-16" data-series="Detours">
-      <div class="ep-num">Guest Episode</div>
-      <div class="ep-title">What No One Tells You About Becoming CEO — Laureine Guilao</div>
-      <div class="ep-meta">Guest · Growth + Foundation floor · Thumbnail: YOU STILL HAVE A BOSS</div>
-      <div class="ep-date">Added 16 Aug 2026</div>
-      <a class="ep-link" href="laureine-guilao.html">Open Capture Sheet →</a>
-    </div>
-  </div>
-
-  <!-- THE FINANCIAL FLOOR -->
-  <div class="series-section">
-    <div class="series-head financial">The Financial Floor Series</div>
-
-    <div class="episode-card" data-date="2026-10-13" data-series="The Financial Floor">
-      <div class="ep-num">Guest · Financial Floor Part 2</div>
-      <div class="ep-title">You're Successful. So Why Don't You Feel Financially Free? — Lisa Aladekomo</div>
-      <div class="ep-meta">Guest · Floor: Foundation (primary), Presence + Support · Thumbnail: TBC</div>
-      <div class="ep-date">Added 13 Oct 2026</div>
-      <a class="ep-link" href="youre-successful.html">Open Capture Sheet →</a>
-    </div>
-
-  </div>
-
-  </div>
-
-  <div id="by-date" class="series-section"></div>
-
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab(this,'overview')">Overview</button>
+  <button class="tab-btn" onclick="showTab(this,'tolu')">Tolu</button>
+  <button class="tab-btn" onclick="showTab(this,'clips')">Clip Markers</button>
+  <button class="tab-btn" onclick="showTab(this,'chapters')">Chapters</button>
+  <button class="tab-btn" onclick="showTab(this,'shownotes')">Show Notes</button>
+  <button class="tab-btn" onclick="showTab(this,'social')">Social</button>
+  <button class="tab-btn" onclick="showTab(this,'linkedin')">LinkedIn</button>
+  <button class="tab-btn" onclick="showTab(this,'handoff')">Handoff</button>
 </div>
 
-<div class="footer">
-  The Smile Collective · Don't Let The Smile Fool You · Internal Use
+<!-- ═════════ 1. OVERVIEW ═════════ -->
+<div class="tab-panel active" id="overview">
+  <div class="print-title">1. Overview</div>
+
+  <div class="section-head">Core Message</div>
+  <div class="field"><div class="field-label">Spine</div><div class="field-value"><p>Everyone tells you to bring your authentic self to work. But in a meeting where a very senior stakeholder professed his love for her in front of her team, Uche smiled, apologised for not seeing his messages and got the meeting back on track. What she actually felt had become almost irrelevant to how she responded. Everybody adjusts. The episode holds three connected ideas, with equal weight:</p><ol><li><strong>Sometimes adjusting is the most sensible thing you can do, even when it feels terrible.</strong> The stakeholder meeting was a conscious decision, and the right one. It still felt like dying inside.</li><li><strong>Sometimes you adapt to other people's expectations so often that choice and habit become hard to tell apart.</strong> The low energy story.</li><li><strong>When you have power, you shape how other people behave around you without seeing it.</strong> The CEO's jokes. Telling people to be authentic does not make the power dynamics disappear.</li></ol></div></div>
+  <div class="field"><div class="field-label">The Distinction</div><div class="field-value">Most authenticity content is told from below: what the powerful make us do. This episode is told from both sides. Uche has made these calculations herself, and as a CEO she is now the person others adjust for. People laugh harder at her jokes than the jokes deserve, and she may never know what they are really thinking.</div></div>
+  <div class="field"><div class="field-label">Operating Principle</div><div class="field-value">You can make the right decision for the circumstances and still have to live with the discomfort of having made it. And if you are the most senior person in the room, the harder question is how much room you are giving other people to bring themselves.</div></div>
+  <div class="field"><div class="field-label">The Cost</div><div class="field-value">Even a right decision has a cost, and nobody in the room sees it. A leader who has adjusted for so long that it is automatic stops noticing what she gives up. And a leader who assumes "be authentic" is enough never sees how much the people around her are adjusting for her.</div></div>
+
+  <div class="section-head">This Episode Is Not About</div>
+  <div class="field"><div class="field-label">Guardrails for everyone marketing this episode</div><div class="field-value alert"><ul>
+    <li>Not a sexual harassment or #MeToo episode. The stakeholder story is the door into the episode, not its subject. No caption, title or comment reply should frame it as harassment, exposé or scandal.</li>
+    <li>Never hint at who the stakeholder was, which country or which sector. Uche says "many years ago" on purpose. Do not answer comments that guess.</li>
+    <li>Not "authenticity is fake" or "stop being yourself." Uche's position is that everybody adjusts and the question is whether you choose to.</li>
+    <li>Not a complaint about other people. The CEO section is the turn: she is on both sides.</li>
+    <li>Not about Uche's current employer or team.</li>
+  </ul></div></div>
+
+  <div class="section-head">Audience Promise</div>
+  <div class="field"><div class="field-label">What a senior woman leaves with</div><div class="field-value">The smile you gave in that meeting was not a failure to be authentic. It was a decision, and it is allowed to have felt terrible. It is worth knowing which of your adjustments are still decisions and which have become habits. And if you lead, the people around you are making the same calculations about you.</div></div>
+
+  <div class="section-head">Episode Details</div>
+  <div class="field"><div class="field-label">Full Title</div><div class="field-value">Why I Smiled When I Wanted to Scream<br>French: Pourquoi j'ai souri alors que j'avais envie de crier (confirm register)</div></div>
+  <div class="field"><div class="field-label">Thumbnail Text (EN)</div><div class="field-value">JUST BE YOURSELF. REALLY? Final design approved, with Uche's sceptical look and "REALLY?" on the yellow highlight. The thumbnail asks the question; the title gives the personal answer. Do not repeat the title on the image. Check legibility at actual mobile thumbnail size.</div></div>
+  <div class="field"><div class="field-label">Thumbnail Text (FR)</div><div class="field-value">SOYEZ VOUS-MÊME. VRAIMENT ? Same layout as the English, with "VRAIMENT ?" on the highlight. Confirm register before use.</div></div>
+  <div class="field"><div class="field-label">Format</div><div class="field-value">Solo</div></div>
+  <div class="field"><div class="field-label">Floor Connection</div><div class="field-value">Presence (primary): the gap between who you are and what the room receives. The smile, the hanger smile and the CEO's jokes are all Presence. Foundation (secondary): the values question underneath. Which adjustments you choose and which ones you live with.</div></div>
+
+  <div class="section-head">Recording Review</div>
+  <div class="field"><div class="field-label">What Landed Better Than the Script</div><div class="field-value"><p>The humour. "Yeah, of course I didn't," "my smile was as wide as a hanger," "I could probably have a career in comedy" and "just roll your eyes. No, don't roll your eyes" make the serious parts easier to hear.</p><p>"Don't let the smile fool you" at 05:42, said exactly where it means the most, after "what looks like comfort is discomfort being managed." This is a franchise moment.</p><p>The callbacks. "Remember my hello" links the CEO section back to the low energy story, and "the smile didn't reach my eyes" earns the return to the first meeting in the landing.</p></div></div>
+  <div class="field"><div class="field-label">Where the Recording Diverged — Worth Keeping</div><div class="field-value"><p>The laptop story (03:52). Not in the script. During a light debate Uche was tapping the table and someone said "please don't break my laptop." It shows the "too aggressive" calculation instead of naming it.</p><p>"Yes, this is the energy we want to see" (06:45). The feedback after the hanger smile. It makes the low energy story land much harder.</p><p>The calculation meme (13:36): "What do I need to do in this very moment to create the least damage to everyone in this room and to my organization?"</p><p>"That is your job. It's literally in your job description."</p></div></div>
+  <div class="field"><div class="field-label">Spontaneous Lines to Preserve — Exact Wording</div><div class="field-value"><ol>
+    <li>"Yeah, of course I didn't."</li>
+    <li>"Oh my goodness, please don't break my laptop. What?"</li>
+    <li>"You know, don't let the smile fool you."</li>
+    <li>"And the feedback I got was like, yes, this is the energy we want to see."</li>
+    <li>"Which version of ourselves should we be? Which one, please?"</li>
+    <li>"I'm beginning to realize is that I could probably have a career in comedy."</li>
+    <li>"The joke wasn't that deep for you to be laughing so hysterically."</li>
+    <li>"Remember my hello"</li>
+    <li>"Hello, guys, be authentic"</li>
+    <li>"That is your job. It's literally in your job description."</li>
+    <li>"The smile I was smiling at that time, it didn't reach my eyes."</li>
+    <li>"Just roll your eyes. No, don't roll your eyes."</li>
+  </ol></div></div>
+
+  <div class="section-head">Pull Quotes</div>
+  <div class="field"><div class="field-label">Quote Candidates — Exact Words from Recording</div><div class="field-value"><ol>
+    <li>"What looks like comfort is discomfort being managed."</li>
+    <li>"What I actually felt had become almost irrelevant to how I responded."</li>
+    <li>"I can't simply announce that everyone should be authentic and assume that the power dynamics have disappeared."</li>
+    <li>"You can make the right decision for the circumstances and still have to live with the feeling of discomfort having made that decision."</li>
+    <li>"We only see the version people decide to show us."</li>
+  </ol></div></div>
+  <div class="field"><div class="field-label">Strongest Single Line for Quote Graphic</div><div class="field-value">"What looks like comfort is discomfort being managed."</div></div>
+
+  <div class="section-head">Additional Uses & Companion Resource</div>
+  <div class="field"><div class="field-label">Decision</div><div class="field-value"><p>Companion resource: No. The episode's value is the question, not a tool.</p><p>Community series: run "Which version of you came to work this week?" and two follow-ups across three weeks in the Facebook and YouTube communities (see Social).</p><p>Pairing with the Toyin Odulate episode: hers looks at authenticity and conformity for senior women through hair. If they go out close together, each points to the other in show notes and community posts.</p><p>CEO of the Day: the CEO section raises a real question for participants. Did the room change around you for a day because of a title? Good for a CEO of the Day post that is not about recruitment.</p></div></div>
+</div>
+
+<!-- ═════════ 2. TOLU ═════════ -->
+<div class="tab-panel" id="tolu">
+  <div class="print-title">2. Tolu — Edit Notes</div>
+  <div class="section-head">Edit Instructions</div>
+  <div class="field"><div class="field-label">Start Here</div><div class="field-value alert"><ul><li>Four problems must be gone from the final edit: "insensible", the doubled open, "nobody's going to ch…" and "that one, that's weird". How you fix them is your call.</li><li>Protect the humour and "Don't let the smile fool you."</li><li>Pick the best take each time, not automatically the last one.</li><li>No runtime target. Edit for argument and pace. Give the CEO section room.</li><li>Deliver Clip 03 first. LinkedIn needs it on Tuesday.</li></ul></div></div>
+  <div class="field"><div class="field-label">Overall Instruction</div><div class="field-value">Instructions come in three levels. Level 1 lists the outcomes that are non-negotiable; the fixes suggested are one way to get there, and you may find a cleaner one. Level 2 is your editorial judgement. Level 3 is what to deliver after the edit, in waves. The opening is the priority: it was recorded twice, and the edit needs one clean version that keeps "What I actually felt had become almost irrelevant to how I responded."</div></div>
+  <div class="field"><div class="field-label">Tone to Preserve</div><div class="field-value">Warm, amused, thinking out loud. The humour does a job in this episode: it makes the stakeholder story and the landing easier to hear. Do not tighten out the asides ("Yeah, of course I didn't", "Hello, hello, hello", "Which one, please?", "I hope I am a little bit funny", "just roll your eyes").</div></div>
+  <div class="field"><div class="field-label">Edit for Three Questions</div><div class="field-value"><ol><li>Does the opening land cold for someone who has never heard the show?</li><li>Is the argument still moving, or is a section circling?</li><li>Does Uche sound like she is talking, not presenting?</li></ol></div></div>
+  <div class="field"><div class="field-label">Restart Markers</div><div class="field-value">"Strawberry", about eight times, at approximately 01:12, 01:31, 05:21, 07:42, 08:10 (plus "I'm gonna do that again"), 09:53, 10:58 and 14:20 ("let me redo that"). Also restarts without the marker at 08:55 ("I'm gonna take it from the top"), 14:46 and 16:13 ("Sorry"). The take after the marker is usually the clean one, but choose the best performance. If an earlier take has better energy or a funnier delivery and the sentence works, use it.</div></div>
+  <div class="field"><div class="field-label">Pacing Notes</div><div class="field-value">Leave a beat after "this gentleman decided to profess his love for me" and after "Yeah, of course I didn't." Let "Hello, hello, hello" and "yes, this is the energy we want to see" land. Leave a breath after "Don't let the smile fool you." The 08:41 to 08:55 pause comes out entirely.</div></div>
+
+  <div class="section-head">Level 1 — Non-Negotiable</div>
+  <div class="field"><div class="field-label">Always</div><div class="field-value alert"><ul>
+    <li>No restart or repeated take survives into the final edit.</li>
+    <li>The four problems below are gone from the final edit. The suggested fix is one way; use a cleaner one if you find it.</li>
+    <li>Keep "Don't let the smile fool you" (about 05:42) in the final edit. It is the franchise line.</li>
+    <li>Nothing in the edit may add detail about who the stakeholder was, or where.</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">Fix 1 — "insensible", about 04:47</div><div class="field-value alert">Uche says "Sometimes you're just being insensible. Facts." She meant "sensible", and as recorded it means the opposite. The word must not be in the edit. Suggested fix: cut "Sometimes you're just being insensible. Facts." so it reads: "That's not what I'm saying at all. Sometimes you're being diplomatic, and other times you're just choosing which battles are worth having."</div></div>
+  <div class="field"><div class="field-label">Fix 2 — the open, 00:42 to 02:25</div><div class="field-value alert">The open must play once, cleanly. Suggested fix, take one: keep 00:00 to the end of "And then I tried to get the meeting back on track" (about 00:55). Cut from "Meanwhile, inside my mind, inside my head, I was dying" through the strawberry at 01:31. Resume at the second take: "Meanwhile, inside I was absolutely dying. Oh my goodness. I was horrified, I was mortified…" and run to "And that's the thing I've been thinking about." The second take contains "What I actually felt had become almost irrelevant to how I responded." That line must be in the final edit.</div></div>
+  <div class="field"><div class="field-label">Fix 3 — "nobody's going to ch…", about 14:12</div><div class="field-value alert">Suggested fix: cut "Even the people who say I'm very authentic and I am myself and nobody's going to ch" so it reads "Everyone adjusts, no matter who you are. Everyone adjusts."</div></div>
+  <div class="field"><div class="field-label">Fix 4 — "That one, that's weird", about 14:58</div><div class="field-value alert">An aside to herself after the retake. Cut it. Join "…you don't notice that you're doing it anymore." directly to "And even when you know exactly why you're doing it…"</div></div>
+
+  <div class="section-head">Level 2 — Editorial Judgement</div>
+  <div class="field"><div class="field-label">The Opening — Top Priority</div><div class="field-value"><p>Cut two versions and Uche will compare them on a phone:</p><ol><li><strong>Natural:</strong> "So I was once in a very important meeting…" with Fix 2 applied.</li><li><strong>Tight:</strong> drop "So" and "guess what happened?", and trim "inside my mind, inside my head" if it is still in. Should reach "profess his love for me" within 15 seconds.</li></ol><p>The better opening is not necessarily the shorter one. No intro music, branding or title card before the first line.</p><p>Check the audio at about 01:40: the transcript has "I was all the fights, all of them." If it is "all the feels" or similar and sounds natural, keep it. If it is unclear, cut it.</p></div></div>
+  <div class="field"><div class="field-label">The "which version" splice, 07:14 to 09:24</div><div class="field-value">Take one runs to 08:41. Uche restarts at 08:55 ("I'm gonna take it from the top"). Use take one up to "how quickly we can change behavior in response to someone else's expectations." Then go to the retake from "Somewhere in the middle of that, we're being asked to be ourselves. Which version of ourselves should we be? Which one, please?" The retake loses one strong line from take one (about 08:10): "I hadn't suddenly become a different person overnight, but I certainly was performing a version of myself that I thought would be better received." If it sounds natural, splice it in after "an exaggerated version of me, but it was still me." If it doesn't, leave it out. "Again, you know, you can't always be your authentic self" (about 07:35) is optional; cut it if the join is cleaner without it.</div></div>
+  <div class="field"><div class="field-label">Runtime</div><div class="field-value">No target. Edit for argument and pace, not duration. The CEO section is the most original part of the episode; do not shorten it to save time.</div></div>
+  <div class="field"><div class="field-label">Tightening</div><div class="field-value">The stretch at 02:25 to 02:55 repeats itself: "what exactly does that even mean? But what exactly does that mean when…" Keep the second ("But what exactly does that mean when the consequences of being yourself can be quite serious?"). Tighten "I think a lot of times I really think that" to "I really think that". The "Right?", "Seriously", "Hmm" and "Mm-hmm" tags can go where they slow a join, but keep some. They are part of how she talks.</div></div>
+
+  <div class="section-head">Section-by-Section Notes</div>
+  <div class="field"><div class="field-label">Open (00:00–02:25)</div><div class="field-value">First line: "So I was once in a very important meeting with a senior stakeholder, this is many years ago." Keep "this is many years ago". Apply Fix 2. Ends on "And that's the thing I've been thinking about."</div></div>
+  <div class="field"><div class="field-label">Authenticity (02:25–02:55)</div><div class="field-value">Apply the tightening above. "I know you've seen it as well" stays.</div></div>
+  <div class="field"><div class="field-label">The calculations we make (02:55–05:49)</div><div class="field-value">Keep the laptop story in full, including "What?" Apply Fix 1. Strawberry at 05:21: use "What looks like comfort is discomfort being managed?" Keep "You know, don't let the smile fool you."</div></div>
+  <div class="field"><div class="field-label">Apparently, I had low energy (05:49–09:24)</div><div class="field-value">"I've told this story many times actually, but" can go. Keep "Hello, hello, hello" and "yes, this is the energy we want to see." Apply the splice note above. Remove 08:41 to 08:55 entirely.</div></div>
+  <div class="field"><div class="field-label">And then there's the CEO (09:24–12:10)</div><div class="field-value">Strawberry at about 10:00: use "It is very apparent that I am much funnier than I realized." Strawberry at about 10:58: use "because they think that that's what I expect." Keep "Remember my hello" and "Hello, guys, be authentic."</div></div>
+  <div class="field"><div class="field-label">So what does it mean? (12:10–15:20)</div><div class="field-value">Keep "It's literally in your job description" and the meme passage in full. "Part of being effective, part of being effective": use one. Apply Fix 3. Restart at 14:20: use the take from 14:46. Apply Fix 4.</div></div>
+  <div class="field"><div class="field-label">Close (15:20–end)</div><div class="field-value">"I w I really was concerned. I was like, I hope yeah. As I said," can be tightened to "I really was concerned. I hope they don't think I'm encouraging this." Restart at 16:13: use "The smile I was smiling at that time, it didn't reach my eyes." Keep "just roll your eyes. No, don't roll your eyes." Last spoken line of the argument: "how much room are you giving other people to bring themselves into the room." Then the sign-off. Uche may record a short pickup to replace the sign-off (see Handoff); if she does, use it.</div></div>
+
+  <div class="section-head">Keep / Cut</div>
+  <div class="field"><div class="field-label">Keep — Preserve These Moments</div><div class="field-value"><ul><li>"Yeah, of course I didn't." (00:30)</li><li>The laptop story (03:52–04:22).</li><li>"Don't let the smile fool you." (05:42)</li><li>The hanger smile through "this is the energy we want to see" (06:45).</li><li>"I could probably have a career in comedy" and "I know I'm funny, but I'm not that funny."</li><li>"Remember my hello" and "Hello, guys, be authentic."</li><li>The calculation meme (13:36).</li><li>"It didn't reach my eyes." (16:13)</li><li>"Just roll your eyes. No, don't roll your eyes."</li></ul></div></div>
+  <div class="field"><div class="field-label">Cut — Remove These Moments</div><div class="field-value"><ul><li>The four problems above.</li><li>Repeated takes, and the 08:41 to 08:55 pause.</li><li>"I've told this story many times actually, but."</li><li>The repeated "what exactly does that even mean" at 02:25.</li></ul></div></div>
+
+  <div class="section-head">Level 3 — Clips to Deliver, in Waves</div>
+  <div class="field"><div class="field-label">Wave 1 — episode week</div><div class="field-value"><ul><li>English: Clip 03 Not That Funny (deliver first, LinkedIn needs it Tuesday), Clip 02 Low Energy (Instagram launch), Clip 01 The Messages (YouTube Shorts).</li><li>Smile Moment 01: The Smile Was a Calculation.</li><li>French: FR 01, FR 02, FR 03. Each cut for TikTok and for French YouTube Shorts. First French clip within 48 hours of the English drop.</li></ul></div></div>
+  <div class="field"><div class="field-label">Reserve — only once Wave 1 results are in</div><div class="field-value">English Clips 04 to 06, Smile Moments 02 and 03, French FR 04 to FR 06. Uche decides after the first week whether these go out. Do not edit them until asked.</div></div>
+</div>
+
+<!-- ═════════ 3. CLIP MARKERS ═════════ -->
+<div class="tab-panel" id="clips">
+  <div class="print-title">3. Clip Markers</div>
+  <div class="note"><strong>Wave 1</strong> clips are edited and released in episode week. <strong>Reserve</strong> clips are only edited if Uche asks after seeing Wave 1 results. Three separate categories: Smile Moments, English clips and French clips. Timestamps are estimates from the raw English recording; confirm after Tolu's edit. Every clip must land cold for someone who has never heard the show, and each one is cut differently per channel, never reused identically.</div>
+
+  <div class="section-head">YouTube Titles — Rules</div>
+  <div class="field"><div class="field-label">For whoever uploads</div><div class="field-value"><ul>
+    <li>Use the titles on each card exactly. If one has to change, keep it under 45 characters for Shorts and under 60 for Smile Moments. Anything longer is cut off on a phone.</li>
+    <li>Say the point plainly. No teasing, no "you won't believe", no question that hides the answer.</li>
+    <li>Put the most important words first. That is what people see while scrolling.</li>
+    <li>Don't put the episode name, show name or "Ep" in a Short's title. That goes in the description.</li>
+    <li>No emojis, no hashtags in the title. Add #Shorts and the topic hashtags in the description.</li>
+    <li>Never use the words harassment, scandal, exposed or creepy in any title, English or French.</li>
+    <li>French titles are written for the French channel, not translated from English. Confirm register before posting.</li>
+  </ul></div></div>
+
+  <div class="section-head">Smile Moments (3 to 15 minutes)</div>
+  <div class="note">Longer highlight segments for YouTube Highlights. Each must stand alone as a complete conversation, with a clear opening line and a natural ending. All Level 1 fixes apply.</div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Smile Moment 01 · Wave 1</span><span class="clip-time">00:00 – 05:49 (raw) · about 5 min edited</span></div>
+    <div class="clip-label">The Smile Was a Calculation</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Why I Couldn't Be My Authentic Self at Work</strong></div>
+    <div class="clip-quote">Opens: "So I was once in a very important meeting with a senior stakeholder." Ends: "You know, don't let the smile fool you."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">YouTube Highlights</div>
+    <div class="clip-sub">Note</div><div class="clip-text">The whole premise: the meeting, the calculation, the authenticity question, the laptop story and the franchise line. Ending on "don't let the smile fool you" rather than continuing to the LinkedIn line gives it a clean close. Fixes 1 and 2 apply.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Smile Moment 02 · Reserve</span><span class="clip-time">05:49 – 09:24 (raw) · about 3 min edited</span></div>
+    <div class="clip-label">Which Version of Me?</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>I Was Told I Had Low Energy at Work</strong></div>
+    <div class="clip-quote">Opens: "I remember also many years ago being in a meeting." Ends: "The problem is that the line between those two things is not always very obvious."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">YouTube Highlights</div>
+    <div class="clip-sub">Note</div><div class="clip-text">The lightest, most relatable stretch of the episode. Open on "I remember" rather than "Let me give you another example" so it doesn't depend on the first story. Apply the "which version" splice.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Smile Moment 03 · Reserve</span><span class="clip-time">09:24 – end (raw) · about 7 min edited</span></div>
+    <div class="clip-label">The Other Side of the Table</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Why People Laugh at the CEO's Jokes</strong></div>
+    <div class="clip-quote">Opens: "I have to admit something. I'm also on the other side of this equation." Ends: "how much room are you giving other people to bring themselves into the room."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">YouTube Highlights</div>
+    <div class="clip-sub">Note</div><div class="clip-text">The turn of the episode and its close. Drop "Now, before you think that this is an episode of me bashing everyone, I'm not doing that." The landing refers back to "that first meeting"; if it doesn't stand alone, open at 12:10 ("So, what does this all mean?") for a shorter version of about 5 minutes. Fixes 3 and 4 apply. End before the sign-off.</div></div>
+
+  <div class="section-head">English Clips</div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 01 · Wave 1</span><span class="clip-time">00:00 – 02:25 (raw)</span></div>
+    <div class="clip-label">The Messages</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>I smiled. Inside I was mortified.</strong></div>
+    <div class="clip-quote">"He even mentioned that he had been sending me messages and I hadn't responded. Yeah, of course I didn't." … "What I actually felt had become almost irrelevant to how I responded."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">YouTube Shorts (Tuesday), Instagram later in the week, LinkedIn weekend post</div>
+    <div class="clip-sub">Length</div><div class="clip-text">50 to 60 seconds for Shorts and Instagram. About 80 to 90 seconds for LinkedIn (75s minimum). Both end on "almost irrelevant to how I responded." Check lengths against the edited footage.</div>
+    <div class="clip-sub">Note</div><div class="clip-text">The strongest cold open. The hook is her response, not his declaration: every title and caption leads with what she did and felt. It must always include Uche's reaction and the calculation. Never end on "profess his love for me" or the messages line alone.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 02 · Wave 1</span><span class="clip-time">06:17 – 07:14 (raw)</span></div>
+    <div class="clip-label">Low Energy</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Told I had low energy, so I overcorrected</strong></div>
+    <div class="clip-quote">"My smile was as wide as a hanger. And I was practically shouting hello to everyone. Hello, hello, hello. And the feedback I got was like, yes, this is the energy we want to see."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">Instagram (launch day lead), Facebook, YouTube Shorts</div>
+    <div class="clip-sub">Length</div><div class="clip-text">45 to 55 seconds. Start at "someone in that meeting said to me, you have low energy today." End on "this is so ridiculous. Like, what am I doing?"</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Funny and instantly recognisable. The most shareable clip.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 03 · Wave 1</span><span class="clip-time">09:53 – 10:44 (raw)</span></div>
+    <div class="clip-label">Not That Funny</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>I know I'm funny. Not that funny.</strong></div>
+    <div class="clip-quote">"I know I'm funny, but I'm not that funny. I'm not. The joke wasn't that deep for you to be laughing so hysterically. And of course I know what's happening. I'm the CEO."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">LinkedIn (Tuesday native upload, lead asset), YouTube Shorts, Instagram</div>
+    <div class="clip-sub">Length</div><div class="clip-text">LinkedIn: 75 to 100 seconds, from "I have to admit something. I'm also on the other side of this equation" to "They haven't. My title is still my title." Shorts and Instagram: 40 to 50 seconds, from "I could probably have a career in comedy" to "my position has absolutely nothing to do with how people respond to me." Check lengths against the edited footage.</div>
+    <div class="clip-sub">Note</div><div class="clip-text">The most original idea in the episode: Uche examining her own power. Leads on LinkedIn because it starts the conversation senior people will actually have. Deliver first.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 04 · Reserve</span><span class="clip-time">03:52 – 04:30 (raw)</span></div>
+    <div class="clip-label">Please Don't Break My Laptop</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>When women are called aggressive at work</strong></div>
+    <div class="clip-quote">"And as I was talking, I was tapping like, you know, so like that. And one person in the meeting was like, oh my goodness, please don't break my laptop. What?"</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">Instagram, YouTube Shorts</div>
+    <div class="clip-sub">Length</div><div class="clip-text">25 to 35 seconds. Start at "How do I challenge someone without being described as too aggressive?"</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Short and specific. Works best if the video shows the tapping gesture.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 05 · Reserve</span><span class="clip-time">04:51 – 05:49 (raw)</span></div>
+    <div class="clip-label">Discomfort Being Managed</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>What looks like comfort often isn't</strong></div>
+    <div class="clip-quote">"What looks like comfort is discomfort being managed. And what looks like a perfectly natural smile is someone trying to work out how they get through a situation without it being a bigger problem. You know, don't let the smile fool you."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">Instagram, YouTube Shorts</div>
+    <div class="clip-sub">Length</div><div class="clip-text">35 to 45 seconds. Fix 1 applies. End on "don't let the smile fool you."</div>
+    <div class="clip-sub">Note</div><div class="clip-text">The brand line in context. Pairs with the quote graphic.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 06 · Reserve</span><span class="clip-time">13:10 – 14:20 (raw)</span></div>
+    <div class="clip-label">The Calculation</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Everyone adjusts at work. Even the CEO.</strong></div>
+    <div class="clip-quote">"What do I need to do in this very moment to create the least damage to everyone in this room and to my organization?" … "Everyone adjusts, no matter who you are."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">Instagram, YouTube Shorts</div>
+    <div class="clip-sub">Length</div><div class="clip-text">45 to 60 seconds. Fix 3 applies.</div>
+    <div class="clip-sub">Note</div><div class="clip-text">The argument of the episode. Reflective rather than funny; good for the non-episode week.</div></div>
+
+  <div class="section-head">French Clips (TikTok + French YouTube Shorts)</div>
+  <div class="note">Cut from the French version. Timestamps refer to the English recording, so match each moment in the French audio before cutting. If the French episode is a separate recording rather than dubbed, review it before choosing French clips; the strongest English moments may not be the strongest French ones. French positioning leads with what we show at work versus what we feel, and the adjustments we make around authority, not the anglophone "bring your authentic self" debate. Captions in French, using "vous". Six clips: three in episode week, the rest held back. Every French clip goes to both TikTok and French YouTube Shorts on the new channel, cut separately for each: tighter and faster-hooked for TikTok, a slightly longer runway for Shorts. Never post the identical file to both.</div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">FR 01 · Episode week, Tuesday</span><span class="clip-time">00:00 – 02:25 (EN ref)</span></div>
+    <div class="clip-label">Les messages</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>J'ai souri. À l'intérieur, j'étais mortifiée.</strong></div>
+    <div class="clip-quote">The meeting through "What I actually felt had become almost irrelevant to how I responded."</div>
+    <div class="clip-sub">Length</div><div class="clip-text">50 to 60 seconds.</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Lead French clip, out within 48 hours of the English drop. Same rule as Clip 01: always include her reaction and the calculation. Working caption hook: "Votre équipe vous regarde. Que faites-vous ?" Confirm register.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">FR 02 · Episode week, Thursday</span><span class="clip-time">06:17 – 07:14 (EN ref)</span></div>
+    <div class="clip-label">Pas assez d'énergie</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>On m'a dit que je manquais d'énergie</strong></div>
+    <div class="clip-quote">The low energy feedback, the hanger smile and "this is the energy we want to see."</div>
+    <div class="clip-sub">Length</div><div class="clip-text">45 to 55 seconds.</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Check that "as wide as a hanger" survives the French version. If the image is lost, end on the feedback line.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">FR 03 · Episode week, Saturday</span><span class="clip-time">09:53 – 10:44 (EN ref)</span></div>
+    <div class="clip-label">Pas si drôle</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Quand tout le monde rit aux blagues de la DG</strong></div>
+    <div class="clip-quote">"I know I'm funny, but I'm not that funny… I'm the CEO."</div>
+    <div class="clip-sub">Length</div><div class="clip-text">40 to 50 seconds.</div>
+    <div class="clip-sub">Note</div><div class="clip-text">"La DG" will land with the Benin audience. Check that the humour survives in French. If it falls flat, swap in FR 05.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">FR 04 · Reserve</span><span class="clip-time">03:52 – 04:30 (EN ref)</span></div>
+    <div class="clip-label">Mon ordinateur</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Trop agressive ? Je tapais juste sur la table</strong></div>
+    <div class="clip-quote">The laptop story.</div>
+    <div class="clip-sub">Length</div><div class="clip-text">25 to 35 seconds.</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Short and visual. Good for the non-episode week.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">FR 05 · Reserve</span><span class="clip-time">04:51 – 05:49 (EN ref)</span></div>
+    <div class="clip-label">L'inconfort maîtrisé</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Derrière ce sourire, il y a un calcul</strong></div>
+    <div class="clip-quote">"What looks like comfort is discomfort being managed… don't let the smile fool you."</div>
+    <div class="clip-sub">Length</div><div class="clip-text">35 to 45 seconds. Fix 1 applies to the French version too.</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Keep the show name in English in the audio if that is how the French version renders it.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">FR 06 · Reserve</span><span class="clip-time">11:40 – 12:34 (EN ref)</span></div>
+    <div class="clip-label">« Soyez authentiques »</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Dire « soyez authentiques » ne suffit pas</strong></div>
+    <div class="clip-quote">"But I can't simply announce that everyone should be authentic… and assume that the power dynamics have disappeared. They haven't. My title is still my title."</div>
+    <div class="clip-sub">Length</div><div class="clip-text">35 to 45 seconds.</div>
+    <div class="clip-sub">Note</div><div class="clip-text">For leaders. Strong on the French YouTube channel.</div></div>
+
+  <div class="section-head">Do Not Clip</div>
+  <div class="clip-card donot"><div class="clip-label">The stakeholder story without Uche's reaction</div><div class="clip-text">Never cut the opening to end on "profess his love for me" or the messages line. Without her reaction and the calculation it becomes gossip, which is the episode this is not.</div></div>
+  <div class="clip-card donot"><div class="clip-label">"Sometimes you're just being insensible", about 04:47</div><div class="clip-text">Removed by Fix 1. Must not appear in any clip, English or French, even from the raw file.</div></div>
+  <div class="clip-card donot"><div class="clip-label">"Just roll your eyes" as a standalone</div><div class="clip-text">Without "No, don't roll your eyes. Perhaps ask them what they actually mean" it reads as dismissing authenticity.</div></div>
+  <div class="clip-card donot"><div class="clip-label">"If I had done that throughout my career… my career would have ended" as a standalone</div><div class="clip-text">Out of context it can read as Uche hiding things at work. Only use it inside Smile Moment 03.</div></div>
+</div>
+
+<!-- ═════════ 4. CHAPTERS ═════════ -->
+<div class="tab-panel" id="chapters">
+  <div class="print-title">4. Chapters</div>
+  <div class="section-head">Episode Chapters</div>
+  <div class="note">Draft titles with raw timestamps. Confirm timestamps from Tolu's edit before publishing.</div>
+  <div class="chapter-row"><span class="chapter-time">00:00</span><span class="chapter-title">The meeting I still think about</span></div>
+  <div class="chapter-row"><span class="chapter-time">02:25</span><span class="chapter-title">What does "authentic" actually mean?</span></div>
+  <div class="chapter-row"><span class="chapter-time">02:55</span><span class="chapter-title">The calculations we make</span></div>
+  <div class="chapter-row"><span class="chapter-time">05:49</span><span class="chapter-title">Apparently, I had low energy</span></div>
+  <div class="chapter-row"><span class="chapter-time">07:42</span><span class="chapter-title">Which version of me?</span></div>
+  <div class="chapter-row"><span class="chapter-time">09:24</span><span class="chapter-title">I'm not that funny</span></div>
+  <div class="chapter-row"><span class="chapter-time">12:10</span><span class="chapter-title">Everybody adjusts</span></div>
+  <div class="chapter-row"><span class="chapter-time">15:20</span><span class="chapter-title">The smile that didn't reach my eyes</span></div>
+</div>
+
+<!-- ═════════ 5. SHOW NOTES ═════════ -->
+<div class="tab-panel" id="shownotes">
+  <div class="print-title">5. Show Notes</div>
+  <div class="note">Not a recap. Each version leads with the idea and names the key messages a listener should leave with. YouTube and Spotify are written differently because people find and read them differently. None of them describes the stakeholder story as harassment.</div>
+
+  <div class="section-head">Key Messages (shared by every version)</div>
+  <div class="field"><div class="field-label">What the listener should leave with</div><div class="field-value"><ol>
+    <li>Everybody adjusts at work, no matter how senior. Seniority changes the people and the stakes, not the calculation.</li>
+    <li>Sometimes adjusting is the most sensible thing you can do, and you can make the right call and still have to live with how it felt.</li>
+    <li>Adapt to other people's expectations often enough and it gets hard to tell choice from habit.</li>
+    <li>If you lead, people are adjusting for you too. Telling them to be authentic does not make the power dynamics disappear.</li>
+    <li>What looks like comfort can be discomfort being managed.</li>
+  </ol></div></div>
+
+  <div class="section-head">YouTube</div>
+  <div class="note">The first two lines show before "more", so they carry the search terms and the hook. Chapters must start at 00:00 to appear on the timeline.</div>
+  <div class="field"><div class="field-label">Title</div><div class="field-value">Why I Smiled When I Wanted to Scream</div></div>
+  <div class="field"><div class="field-label">Description</div><div class="field-value">
+    <p>We keep telling people to bring their authentic selves to work. But what does that mean when the consequences of being yourself could be serious?</p>
+    <p>Many years ago, in a very important meeting with my team, a senior stakeholder decided to tell me how he felt about me. I smiled, laughed and got the meeting back on track. This episode is about that smile, and about the adjustments all of us make at work, including the ones people make around me now that I'm the CEO.</p>
+    <p>In this episode:<br>• Why everybody adjusts at work, however senior they are<br>• The extra calculations women make to avoid being called difficult or aggressive<br>• What happened when I was told I had low energy<br>• Why people laugh harder at the CEO's jokes<br>• The difference between choosing to adjust and no longer noticing you do</p>
+    <p>Chapters<br>[insert confirmed chapters from Tab 4, starting 00:00]</p>
+    <p>#Leadership #WomenInLeadership #DontLetTheSmileFoolYou</p>
+  </div></div>
+
+  <div class="section-head">Spotify and Apple Podcasts</div>
+  <div class="note">Shorter and written for someone deciding whether to press play. The first sentence matters most because descriptions are cut off early in the apps.</div>
+  <div class="field"><div class="field-label">Description</div><div class="field-value">
+    <p>Bring your authentic self to work. But which version?</p>
+    <p>In a meeting with my team watching, a senior stakeholder told me how he felt about me, and I smiled and moved the meeting on. In this episode I look at the calculations behind that smile, why everyone adjusts at work, and what I've noticed now that people adjust around me. Because what looks like comfort is often discomfort being managed.</p>
+  </div></div>
+
+  <div class="section-head">French YouTube Channel</div>
+  <div class="note">For the separate French channel. Written like the English YouTube version: the first two lines show before "plus", so they carry the hook and the search terms. Chapters start at 00:00 and use the timestamps from the French edit, not the English one. Confirm register before use.</div>
+  <div class="field"><div class="field-label">Title</div><div class="field-value">Pourquoi j'ai souri alors que j'avais envie de crier</div></div>
+  <div class="field"><div class="field-label">Description</div><div class="field-value">
+    <p>On nous répète d'être nous-mêmes au travail. Mais qu'est-ce que cela veut dire quand les conséquences peuvent être sérieuses ?</p>
+    <p>Il y a plusieurs années, lors d'une réunion très importante avec mon équipe, un interlocuteur très haut placé a décidé de me déclarer ses sentiments. J'ai souri, j'ai ri et j'ai ramené la réunion sur les rails. Cet épisode parle de ce sourire, et des ajustements que nous faisons tous au travail, y compris ceux que les gens font autour de moi maintenant que je suis DG.</p>
+    <p>Dans cet épisode :<br>• Pourquoi tout le monde s'ajuste au travail, quel que soit son niveau<br>• Les calculs supplémentaires que font les femmes pour ne pas passer pour « difficiles » ou « agressives »<br>• Ce qui s'est passé quand on m'a dit que je manquais d'énergie<br>• Pourquoi on rit plus fort aux blagues de la DG<br>• La différence entre choisir de s'ajuster et ne plus remarquer qu'on le fait</p>
+    <p>Chapitres<br>[insérer les chapitres confirmés du montage français, à partir de 00:00]</p>
+    <p>#Leadership #FemmesLeaders #DontLetTheSmileFoolYou</p>
+  </div></div>
+
+  <div class="section-head">Resource Link</div>
+  <div class="field"><div class="field-label">Decision</div><div class="field-value">No companion resource. If the Toyin Odulate episode is published first or close to this one, link it in every version.</div></div>
+</div>
+
+<!-- ═════════ 6. SOCIAL ═════════ -->
+<div class="tab-panel" id="social">
+  <div class="print-title">6. Social Drafts</div>
+  <div class="field"><div class="field-label">Start Here (Gbemi)</div><div class="field-value alert"><ul><li>Title: Why I Smiled When I Wanted to Scream. Thumbnail: JUST BE YOURSELF. REALLY? (final design).</li><li>Launch leads: LinkedIn (Uche) the CEO clip, Instagram the low energy clip, YouTube Shorts the stakeholder clip.</li><li>Never call the stakeholder story harassment, never hint at who he was, and always lead with Uche's response, not what he said.</li><li>Wave 1 only in episode week.</li></ul></div></div>
+
+  <div class="section-head">Instagram</div>
+  <div class="field"><div class="field-label">Launch Day Caption (with Clip 02)</div><div class="field-value">After a meeting someone told me I had low energy. So the next day I walked in with a smile as wide as a hanger, saying hello to everybody. And I was told, yes, this is the energy we want to see. I remember thinking, what am I doing?</div></div>
+  <div class="field"><div class="field-label">Quote Graphic Caption</div><div class="field-value">What looks like comfort is discomfort being managed.</div></div>
+
+  <div class="section-head">Facebook</div>
+  <div class="field"><div class="field-label">Feed Post</div><div class="field-value">We tell people to bring their authentic selves to work. But most of us are making small calculations in every meeting about how to respond, how much to show and what it will cost. This week's episode is about those calculations, including the ones people now make around me. [link]</div></div>
+  <div class="field"><div class="field-label">Community — Early Access (Monday night)</div><div class="field-value">Episode goes public tomorrow. It is yours tonight.</div></div>
+  <div class="field"><div class="field-label">Community — Discussion Prompt (Tuesday)</div><div class="field-value">Which version of you came to work this week? And was it a choice?<br><br>Run versions of this for three weeks: week 2, "Have you ever been given feedback about your energy, your tone or your smile? What did you do with it?" Week 3, "If you lead a team, how would you know if people were adjusting around you?"</div></div>
+
+  <div class="section-head">YouTube</div>
+  <div class="field"><div class="field-label">Shorts (Wave 1)</div><div class="field-value">Tuesday: Clip 01 short cut. Wednesday: Clip 03 short cut. Friday: Clip 02. Smile Moment 01 goes to Highlights on Thursday. Clips 04 to 06 are held in reserve.</div></div>
+  <div class="field"><div class="field-label">Community Prompt</div><div class="field-value">Same prompt as the Facebook community, same day.</div></div>
+
+  <div class="section-head">French: TikTok + French YouTube Shorts</div>
+  <div class="field"><div class="field-label">Episode Week</div><div class="field-value">Three clips across Tuesday, Thursday and Saturday, within 48 hours of the English drop for the first one. FR 01 Les messages on Tuesday, FR 02 Pas assez d'énergie on Thursday, FR 03 Pas si drôle on Saturday. The same three go to French YouTube Shorts on the new channel the same days, in the Shorts cut. The full French episode goes up on the French channel with the French YouTube show notes.</div></div>
+  <div class="field"><div class="field-label">Caption Note</div><div class="field-value">Use "La DG" for the CEO clip. "Bring your authentic self to work" is an anglophone LinkedIn idea, so French captions lead with what we show at work versus what we feel, and the adjustments we make around authority. Never use the word "harcèlement".</div></div>
+</div>
+
+<!-- ═════════ 7. LINKEDIN ═════════ -->
+<div class="tab-panel" id="linkedin">
+  <div class="print-title">7. LinkedIn Drafts</div>
+  <div class="section-head">LinkedIn — Uche Manages Directly</div>
+  <div class="note">Raw material for Uche to rewrite in her own voice. Not for Gbemi to post. Every post ends unresolved. Hashtags: #Leadership #DontLetTheSmileFoolYou</div>
+  <div class="field"><div class="field-label">Sunday — Pre-Post</div><div class="field-value">I was once told after a meeting that I had low energy. I had never been accused of that in my life. The next day I walked into the meeting with a smile as wide as a hanger, saying hello to everybody, and someone said, yes, this is the energy we want to see. I remember thinking, what am I doing? It was still me. Just a version of me someone else had asked for. I think about that whenever I hear "bring your authentic self to work."</div></div>
+  <div class="field"><div class="field-label">Tuesday — Launch Post (native upload of Clip 03)</div><div class="field-value">I tell a joke in a meeting and people laugh. Sometimes they laugh hysterically. And I sit there thinking, I know I'm funny, but I'm not that funny. Of course I know what's happening. I'm the CEO. I tell my team all the time that they can challenge me, and I mean it. But I can't announce that everyone should be authentic and assume the power dynamics have disappeared. My title is still my title. I keep wondering what else people are adjusting around me that I will never see.</div></div>
+  <div class="field"><div class="field-label">Saturday / Sunday — Reflective Follow-Up (Clip 01 optional)</div><div class="field-value">Many years ago I was in a very important meeting with a senior stakeholder, my whole team sitting with me, when he decided to tell me how he felt about me. I smiled. I laughed. I apologised for not seeing his messages, and I got the meeting back on track. Inside I was mortified. I was wondering what my team thought, and what would happen to the business if I reacted the way I actually wanted to. Given what was at stake, I still think it was the right decision. It didn't change how I felt.</div></div>
+</div>
+
+<!-- ═════════ 8. HANDOFF ═════════ -->
+<div class="tab-panel" id="handoff">
+  <div class="print-title">8. Team Handoff</div>
+  <div class="section-head">Team Handoff</div>
+  <div class="field"><div class="field-label">For Tolu</div><div class="field-value">The four problems must be gone, especially "insensible" and the doubled open; how you fix them is up to you. Pick the best take, not just the last one. Keep "Don't let the smile fool you." Cut two versions of the opening, natural and tight, so Uche can compare them on a phone. No runtime target; give the CEO section room. Deliver Wave 1 only, with Clip 03 first because LinkedIn needs it on Tuesday. Reserve clips wait until Uche asks.</div></div>
+  <div class="field"><div class="field-label">For Gbemi</div><div class="field-value">Lead every caption with the idea, not the episode. This is not a harassment episode: never use that word or any like it, never hint at who the stakeholder was, and don't reply to comments that guess. Every post using the stakeholder story leads with Uche's response, not what he said. Instagram launches with the low energy clip. Use the quote graphic line exactly. Run the community prompt as a three-week series. Wave 1 only in episode week; reserve clips wait for Uche. Smile Moments go to YouTube Highlights. Use the English YouTube, Spotify and French YouTube show notes as written; they are deliberately different.</div></div>
+  <div class="field"><div class="field-label">Coordination Note</div><div class="field-value">English drops Tuesday [date TBC]. Community early access Monday night. French clips within 48 hours of the English drop. Uche posts LinkedIn Sunday, Tuesday and the following weekend; the Tuesday post uses Clip 03 as a native upload, so Tolu should deliver it first.</div></div>
+  <div class="field"><div class="field-label">Success Measure</div><div class="field-value">Judge this release on 30-second retention and comments, not just views. The title invites disagreement, so LinkedIn and Facebook comments are a fair measure of whether the authenticity angle is landing. Check YouTube retention after 7 days and decide on the reserve clips at the same time.</div></div>
+  <div class="field"><div class="field-label">Open Items</div><div class="field-value"><ul>
+    <li>Optional pickup: a ten-second close to replace "What are your thoughts on this? I'd love to hear from you." For example: "Which version of you came to work today? Tell me." Uche to decide.</li>
+    <li>Recording date and release date.</li>
+    <li>French thumbnail and title: confirm register for "SOYEZ VOUS-MÊME. VRAIMENT ?" and "Pourquoi j'ai souri alors que j'avais envie de crier".</li>
+    <li>Confirm the French episode is ready before scheduling French clips and the French channel upload. If it is a separate recording rather than dubbed, review it before locking the French clips.</li>
+    <li>French thumbnail line and titles: confirm register.</li>
+    <li>If the Toyin Odulate episode is scheduled nearby, add cross-links.</li>
+    <li>Confirm all four Level 1 problems are gone from the final edit before anything is scheduled.</li>
+  </ul></div></div>
+
+  <div class="section-head">Forward Notes — For Uche, Not the Team</div>
+  <div class="field"><div class="field-label">Future Episode Seeds</div><div class="field-value"><ul>
+    <li>Guest episode: a woman who decided to stop adjusting in a specific room, and what it cost or freed up.</li>
+    <li>Feedback on presence: energy, tone, smile and "too aggressive", and what women do with that kind of feedback.</li>
+    <li>The view from the top: how a leader actually finds out what people are not telling her.</li>
+    <li>The tax episode: the invisible ongoing cost of managing every room. This recording touches it but doesn't make it the argument.</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">Leadership Infrastructure — Notes for the Book</div><div class="field-value">Presence floor: "what looks like comfort is discomfort being managed" is a clean description of the gap between what you feel and what the room receives. The CEO section adds the reverse: a leader's presence changes what other people show her. Foundation floor: the distinction between adjusting by choice and adjusting by habit is a values question. "You can make the right decision and still have to live with the discomfort" belongs here too.</div></div>
+</div>
+
+<div class="footer">The Smile Collective · Don't Let The Smile Fool You · Post-Recording Capture Sheet</div>
 </div>
 
 <script>
-function sortCards(btn, mode) {
-  document.querySelectorAll('.sort-btn').forEach(function(b){ b.classList.remove('active'); });
+function showTab(btn, id) {
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
   btn.classList.add('active');
-  var bySeries = document.getElementById('by-series');
-  var byDate = document.getElementById('by-date');
-  if (mode === 'series') { bySeries.style.display = 'block'; byDate.style.display = 'none'; return; }
-  var cards = Array.prototype.slice.call(bySeries.querySelectorAll('.episode-card'));
-  cards.sort(function(a, b) {
-    var d = a.getAttribute('data-date').localeCompare(b.getAttribute('data-date'));
-    return mode === 'newest' ? -d : d;
-  });
-  byDate.innerHTML = '';
-  cards.forEach(function(c) {
-    var copy = c.cloneNode(true);
-    var tag = document.createElement('span');
-    tag.className = 'ep-series';
-    tag.textContent = c.getAttribute('data-series');
-    copy.querySelector('.ep-num').insertBefore(tag, copy.querySelector('.ep-num').firstChild);
-    byDate.appendChild(copy);
-  });
-  bySeries.style.display = 'none';
-  byDate.style.display = 'block';
 }
 </script>
-
 </body>
 </html>
