@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DLTSFY — Capture Sheets</title>
+<meta property="og:title" content="Don't Let The Smile Fool You — Capture Sheets">
+<meta property="og:description" content="Post-recording capture sheets for every episode of Don't Let The Smile Fool You.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; background: #f4f4f4; color: #1a1a1a; }
+  .header { background: #1a1a1a; color: #fff; padding: 32px 40px; }
+  .header .label { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+  .header .sub { font-size: 13px; color: #aaa; }
+  .content { max-width: 860px; margin: 0 auto; padding: 40px 36px; }
+  .series-section { margin-bottom: 48px; }
+  .series-head { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #fff; padding: 8px 14px; margin-bottom: 20px; }
+  .series-head.beneath { background: #8B0000; }
+  .series-head.guest { background: #1a1a1a; }
+  .series-head.solo { background: #444; }
+  .series-head.detours { background: #2c4a2c; }
+  .series-head.financial { background: #1a3a5c; }
+  .episode-card { background: #fff; border-left: 3px solid #1a1a1a; padding: 18px 20px; margin-bottom: 12px; }
+  .ep-num { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #999; margin-bottom: 6px; }
+  .ep-title { font-size: 18px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; line-height: 1.3; }
+  .ep-meta { font-size: 12px; color: #666; margin-bottom: 10px; }
+  .ep-link { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1a1a1a; text-decoration: none; }
+  .ep-link:hover { text-decoration: underline; }
+  .none-yet { font-size: 13px; color: #999; font-style: italic; padding: 12px 0; }
+  .footer { text-align: center; font-size: 10px; color: #aaa; padding: 40px 20px; letter-spacing: 1px; }
+  hr { border: none; border-top: 2px solid #1a1a1a; margin: 0 0 40px 0; }
+  .tag-new { display: inline-block; background: #2c4a2c; color: #fff; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 2px 7px; margin-left: 8px; vertical-align: middle; }
+  .sort-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 32px; }
+  .sort-bar .sort-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #999; margin-right: 6px; }
+  .sort-btn { font-family: Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px; border: 2px solid #1a1a1a; background: #fff; color: #1a1a1a; cursor: pointer; }
+  .sort-btn.active { background: #1a1a1a; color: #fff; }
+  .ep-date { font-size: 11px; color: #999; margin-bottom: 10px; }
+  .ep-series { display: none; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; background: #444; padding: 2px 7px; margin-right: 8px; }
+  #by-date .ep-series { display: inline-block; }
+  #by-date { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="label">The Smile Collective</div>
+  <h1>Don't Let The Smile Fool You</h1>
+  <div class="sub">Post-recording capture sheets · One sheet per recorded episode</div>
+</div>
+
+<hr>
+
+<div class="content">
+
+  <div class="sort-bar">
+    <span class="sort-label">Sort</span>
+    <button class="sort-btn active" onclick="sortCards(this,'series')">By series</button>
+    <button class="sort-btn" onclick="sortCards(this,'newest')">Newest first</button>
+    <button class="sort-btn" onclick="sortCards(this,'oldest')">Oldest first</button>
+  </div>
+
+  <div id="by-series">
+
+  <!-- BENEATH THE SMILE -->
+  <div class="series-section">
+    <div class="series-head beneath">Beneath the Smile Series</div>
+    <div class="episode-card" data-date="2026-07-01" data-series="Beneath the Smile">
+      <div class="ep-num">Guest · Beneath the Smile Ep 1</div>
+      <div class="ep-title">When Home Is Not Your Sanctuary — Ama Karikari</div>
+      <div class="ep-meta">Guest · Basement floor · Ep 1</div>
+      <div class="ep-date">Added 1 Jul 2026</div>
+      <a class="ep-link" href="ama-karikari.html">Open Capture Sheet →</a>
+    </div>
+  </div>
+
+  <!-- GUEST EPISODES -->
+  <div class="series-section">
+    <div class="series-head guest">Guest Episodes</div>
+
+    <div class="episode-card" data-date="2026-12-13" data-series="Guest">
+      <div class="ep-num">Guest Episode <span class="tag-new">New</span></div>
+      <div class="ep-title">You've Built a Career. Have You Built a Power Network? — Lucy Quist</div>
+      <div class="ep-meta">Guest · Floor: Support (primary), Growth (secondary) · Thumbnail: WHO WILL FIGHT FOR YOU?</div>
+      <div class="ep-date">Added 13 Dec 2026</div>
+      <a class="ep-link" href="lucy-quist-power-network.html">Open Capture Sheet →</a>
+    </div>
+
+    <div class="episode-card" data-date="2026-10-25" data-series="Guest">
+      <div class="ep-num">Guest Episode</div>
+      <div class="ep-title">Your Body Doesn't Know You're the CEO — Dr. Ena Tychus</div>
+      <div class="ep-meta">Guest · Floor: Foundation (primary), Support · Thumbnail: Your Body Doesn't Know You're the CEO</div>
+      <div class="ep-date">Added 25 Oct 2026</div>
+      <a class="ep-link" href="ena-tychus.html">Open Capture Sheet →</a>
+    </div>
+
+    <div class="episode-card" data-date="2026-07-30" data-series="Guest">
+      <div class="ep-num">Guest Episode</div>
+      <div class="ep-title">You Think You Have Time — Elsie Akinsanya</div>
+      <div class="ep-meta">Guest · Growth + Foundation floor</div>
+      <div class="ep-date">Added 30 Jul 2026</div>
+      <a class="ep-link" href="elsie-akinsanya.html">Open Capture Sheet →</a>
+    </div>
+  </div>
+
+  <!-- SOLO EPISODES -->
+  <div class="series-section">
+    <div class="series-head solo">Solo Episodes</div>
+
+    <div class="episode-card" data-date="2026-12-10" data-series="Solo">
+      <div class="ep-num">Solo Episode <span class="tag-new">New</span></div>
+      <div class="ep-title">I Stopped Dancing Because Work Was Going Badly</div>
+      <div class="ep-meta">Uche Ofodile · New Year episode · Floor: Recovery (primary), Foundation (secondary) · Thumbnail: I STOPPED DANCING (TBC)</div>
+      <div class="ep-date">Added 10 Dec 2026</div>
+      <a class="ep-link" href="stopped-dancing.html">Open Capture Sheet →</a>
+    </div>
+
+    <div class="episode-card" data-date="2026-11-14" data-series="Solo">
+      <div class="ep-num">Solo Episode</div>
+      <div class="ep-title">Bring Your Authentic Self to Work. Really?</div>
+      <div class="ep-meta">Uche Ofodile · Floor: Presence (primary), Foundation (secondary) · Thumbnail: WHICH VERSION OF YOU?</div>
+      <div class="ep-date">Added 14 Nov 2026</div>
+      <a class="ep-link" href="which-version-of-you.html">Open Capture Sheet →</a>
+    </div>
+
+    <div class="episode-card" data-date="2026-11-13" data-series="Solo">
+      <div class="ep-num">Solo Episode</div>
+      <div class="ep-title">Are Successful Women Having a Midlife Crisis?</div>
+      <div class="ep-meta">Uche Ofodile · Floor: Growth (primary), Presence (secondary) · Thumbnail: IS THIS IT? (TBC)</div>
+      <div class="ep-date">Added 13 Nov 2026</div>
+      <a class="ep-link" href="midlife-crisis.html">Open Capture Sheet →</a>
+    </div>
+
+    <div class="episode-card" data-date="2026-10-25" data-series="Solo">
+      <div class="ep-num">Solo Episode</div>
+      <div class="ep-title">What Do I Actually Owe Another Woman?</div>
+      <div class="ep-meta">Uche Ofodile · Floor: Presence (primary), Support · Thumbnail: SUPPORT ISN'T AN AUTOMATIC YES</div>
+      <div class="ep-date">Added 25 Oct 2026</div>
+      <a class="ep-link" href="what-do-i-owe-her.html">Open Capture Sheet →</a>
+    </div>
+
+    <div class="episode-card" data-date="2026-08-17" data-series="Solo">
+      <div class="ep-num">Solo Episode</div>
+      <div class="ep-title">Nobody Told Me When to Stop Saying Yes (At Work)</div>
+      <div class="ep-meta">Uche Ofodile · Floor: Foundation (primary), Presence (secondary) · Thumbnail: STOP SAYING YES · EP TBC</div>
+      <div class="ep-date">Added 17 Aug 2026</div>
+      <a class="ep-link" href="nobody-told-me-when-to-stop-saying-yes.html">Open Capture Sheet →</a>
+    </div>
+
+    <div class="episode-card" data-date="2026-08-17" data-series="Solo">
+      <div class="ep-num">Solo Episode</div>
+      <div class="ep-title">Don't Burn Down the Building. It Was Never About You.</div>
+      <div class="ep-meta">Uche Ofodile · Floor: Foundation + Basement · Thumbnail: When You Take It Personally</div>
+      <div class="ep-date">Added 17 Aug 2026</div>
+      <a class="ep-link" href="when-you-take-it-personally.html">Open Capture Sheet →</a>
+    </div>
+
+    <div class="episode-card" data-date="2026-08-09" data-series="Solo">
+      <div class="ep-num">Solo Episode</div>
+      <div class="ep-title">Why We Mistake Seriousness for Leadership</div>
+      <div class="ep-meta">Uche Ofodile · Floor: Foundation + Recovery + Presence</div>
+      <div class="ep-date">Added 9 Aug 2026</div>
+      <a class="ep-link" href="joy-is-a-leadership-strategy.html">Open Capture Sheet →</a>
+    </div>
+
+    <div class="episode-card" data-date="2026-07-19" data-series="Solo">
+      <div class="ep-num">Solo Episode</div>
+      <div class="ep-title">Apparently, I Had Terms and Conditions</div>
+      <div class="ep-meta">Uche Ofodile · Floor: Presence</div>
+      <div class="ep-date">Added 19 Jul 2026</div>
+      <a class="ep-link" href="apparently-terms-and-conditions.html">Open Capture Sheet →</a>
+    </div>
+
+    <div class="episode-card" data-date="2026-07-01" data-series="Solo">
+      <div class="ep-num">Solo Episode</div>
+      <div class="ep-title">I Thought I Knew What Being a Role Model Meant</div>
+      <div class="ep-meta">Uche Ofodile · Floor: Presence</div>
+      <div class="ep-date">Added 1 Jul 2026</div>
+      <a class="ep-link" href="role-modeling.html">Open Capture Sheet →</a>
+    </div>
+
+  </div>
+
+  <!-- DETOURS -->
+  <div class="series-section">
+    <div class="series-head detours">Detours Series</div>
+
+    <div class="episode-card" data-date="2026-08-16" data-series="Detours">
+      <div class="ep-num">Guest Episode</div>
+      <div class="ep-title">What No One Tells You About Becoming CEO — Laureine Guilao</div>
+      <div class="ep-meta">Guest · Growth + Foundation floor · Thumbnail: YOU STILL HAVE A BOSS</div>
+      <div class="ep-date">Added 16 Aug 2026</div>
+      <a class="ep-link" href="laureine-guilao.html">Open Capture Sheet →</a>
+    </div>
+  </div>
+
+  <!-- THE FINANCIAL FLOOR -->
+  <div class="series-section">
+    <div class="series-head financial">The Financial Floor Series</div>
+
+    <div class="episode-card" data-date="2026-10-13" data-series="The Financial Floor">
+      <div class="ep-num">Guest · Financial Floor Part 2</div>
+      <div class="ep-title">You're Successful. So Why Don't You Feel Financially Free? — Lisa Aladekomo</div>
+      <div class="ep-meta">Guest · Floor: Foundation (primary), Presence + Support · Thumbnail: TBC</div>
+      <div class="ep-date">Added 13 Oct 2026</div>
+      <a class="ep-link" href="youre-successful.html">Open Capture Sheet →</a>
+    </div>
+
+  </div>
+
+  </div>
+
+  <div id="by-date" class="series-section"></div>
+
+</div>
+
+<div class="footer">
+  The Smile Collective · Don't Let The Smile Fool You · Internal Use
+</div>
+
+<script>
+function sortCards(btn, mode) {
+  document.querySelectorAll('.sort-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  var bySeries = document.getElementById('by-series');
+  var byDate = document.getElementById('by-date');
+  if (mode === 'series') { bySeries.style.display = 'block'; byDate.style.display = 'none'; return; }
+  var cards = Array.prototype.slice.call(bySeries.querySelectorAll('.episode-card'));
+  cards.sort(function(a, b) {
+    var d = a.getAttribute('data-date').localeCompare(b.getAttribute('data-date'));
+    return mode === 'newest' ? -d : d;
+  });
+  byDate.innerHTML = '';
+  cards.forEach(function(c) {
+    var copy = c.cloneNode(true);
+    var tag = document.createElement('span');
+    tag.className = 'ep-series';
+    tag.textContent = c.getAttribute('data-series');
+    copy.querySelector('.ep-num').insertBefore(tag, copy.querySelector('.ep-num').firstChild);
+    byDate.appendChild(copy);
+  });
+  bySeries.style.display = 'none';
+  byDate.style.display = 'block';
+}
+</script>
+
+</body>
+</html>
