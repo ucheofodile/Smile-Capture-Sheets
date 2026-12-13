@@ -3,246 +3,624 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DLTSFY — Capture Sheets</title>
-<meta property="og:title" content="Don't Let The Smile Fool You — Capture Sheets">
-<meta property="og:description" content="Post-recording capture sheets for every episode of Don't Let The Smile Fool You.">
+<title>You've Built a Career. Have You Built a Power Network? — Lucy Quist — Post-Recording Capture Sheet</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Georgia, serif; background: #f4f4f4; color: #1a1a1a; }
-  .header { background: #1a1a1a; color: #fff; padding: 32px 40px; }
-  .header .label { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #888; margin-bottom: 8px; }
-  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
-  .header .sub { font-size: 13px; color: #aaa; }
-  .content { max-width: 860px; margin: 0 auto; padding: 40px 36px; }
-  .series-section { margin-bottom: 48px; }
-  .series-head { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #fff; padding: 8px 14px; margin-bottom: 20px; }
-  .series-head.beneath { background: #8B0000; }
-  .series-head.guest { background: #1a1a1a; }
-  .series-head.solo { background: #444; }
-  .series-head.detours { background: #2c4a2c; }
-  .series-head.financial { background: #1a3a5c; }
-  .episode-card { background: #fff; border-left: 3px solid #1a1a1a; padding: 18px 20px; margin-bottom: 12px; }
-  .ep-num { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #999; margin-bottom: 6px; }
-  .ep-title { font-size: 18px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; line-height: 1.3; }
-  .ep-meta { font-size: 12px; color: #666; margin-bottom: 10px; }
-  .ep-link { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1a1a1a; text-decoration: none; }
-  .ep-link:hover { text-decoration: underline; }
-  .none-yet { font-size: 13px; color: #999; font-style: italic; padding: 12px 0; }
-  .footer { text-align: center; font-size: 10px; color: #aaa; padding: 40px 20px; letter-spacing: 1px; }
-  hr { border: none; border-top: 2px solid #1a1a1a; margin: 0 0 40px 0; }
-  .tag-new { display: inline-block; background: #2c4a2c; color: #fff; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 2px 7px; margin-left: 8px; vertical-align: middle; }
-  .sort-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 32px; }
-  .sort-bar .sort-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #999; margin-right: 6px; }
-  .sort-btn { font-family: Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px; border: 2px solid #1a1a1a; background: #fff; color: #1a1a1a; cursor: pointer; }
-  .sort-btn.active { background: #1a1a1a; color: #fff; }
-  .ep-date { font-size: 11px; color: #999; margin-bottom: 10px; }
-  .ep-series { display: none; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; background: #444; padding: 2px 7px; margin-right: 8px; }
-  #by-date .ep-series { display: inline-block; }
-  #by-date { display: none; }
+  body { font-family: Georgia, serif; background: #fff; color: #1a1a1a; }
+  .sheet { max-width: 800px; margin: 0 auto; padding: 32px 24px 48px; }
+  .header { border-bottom: 3px solid #1a1a1a; padding-bottom: 20px; margin-bottom: 28px; }
+  .header .label { font-size: 10px; font-weight: 700; letter-spacing: 2px; color: #999; text-transform: uppercase; margin-bottom: 6px; }
+  .header .sublabel { font-size: 10px; color: #bbb; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  .header h1 { font-size: 24px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+  .header .meta { font-size: 13px; color: #666; }
+  .back { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1a1a1a; text-decoration: none; margin-bottom: 18px; }
+  .back:hover { text-decoration: underline; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 28px; }
+  .tab-btn { padding: 7px 14px; font-family: Georgia, serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; border: 2px solid #1a1a1a; background: #fff; color: #1a1a1a; cursor: pointer; }
+  .tab-btn.active { background: #1a1a1a; color: #fff; }
+  .tab-btn:focus-visible { outline: 3px solid #8B0000; outline-offset: 2px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .print-title { display: none; }
+  .section-head { background: #1a1a1a; color: #fff; padding: 7px 14px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin: 28px 0 16px; }
+  .section-head:first-of-type { margin-top: 0; }
+  .field { margin-bottom: 16px; }
+  .field-label { font-size: 10px; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .field-value { font-size: 14px; line-height: 1.7; background: #f8f8f8; padding: 10px 14px; border-left: 3px solid #1a1a1a; }
+  .field-value p + p { margin-top: 10px; }
+  .field-value ol, .field-value ul { padding-left: 20px; }
+  .field-value li { margin-bottom: 6px; }
+  .field-value.alert { border-left-color: #8B0000; background: #fbf3f3; }
+  .note { font-size: 12px; color: #999; font-style: italic; margin-bottom: 20px; }
+  .clip-card { border-left: 3px solid #1a1a1a; padding: 12px 16px; margin-bottom: 16px; background: #f8f8f8; }
+  .clip-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .clip-num { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #999; }
+  .clip-time { font-size: 12px; font-family: monospace; color: #666; }
+  .clip-label { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .clip-quote { font-size: 13px; font-style: italic; color: #444; margin-bottom: 8px; line-height: 1.6; }
+  .clip-sub { font-size: 11px; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; }
+  .clip-text { font-size: 13px; color: #333; line-height: 1.6; }
+  .clip-card.donot { border-left-color: #8B0000; background: #fbf3f3; }
+  .chapter-row { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #eee; }
+  .chapter-time { font-family: monospace; font-size: 13px; color: #999; min-width: 50px; }
+  .chapter-title { font-size: 14px; line-height: 1.6; }
+  .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; font-size: 10px; color: #aaa; letter-spacing: 1px; text-align: center; }
+  @media print {
+    .tabs, .back { display: none; }
+    .tab-panel { display: block !important; page-break-before: always; }
+    .tab-panel:first-of-type { page-break-before: auto; }
+    .print-title { display: block; font-size: 18px; font-weight: 700; border-bottom: 2px solid #1a1a1a; padding-bottom: 6px; margin-bottom: 16px; }
+    .section-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .field-value, .clip-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; page-break-inside: avoid; }
+    .sheet { padding: 0; }
+  }
 </style>
 </head>
 <body>
+<div class="sheet">
+
+<a class="back" href="index.html">← All capture sheets</a>
 
 <div class="header">
-  <div class="label">The Smile Collective</div>
-  <h1>Don't Let The Smile Fool You</h1>
-  <div class="sub">Post-recording capture sheets · One sheet per recorded episode</div>
+  <div class="label">Don't Let The Smile Fool You · Post-Recording Capture Sheet</div>
+  <div class="sublabel">Guest episode · Lucy Quist (returning guest) · Completed from the raw recording</div>
+  <h1>You've Built a Career. Have You Built a Power Network?</h1>
+  <div class="meta">Guest · Uche Ofodile with Lucy Quist · Recorded: 12 Dec 2026 (confirm) · Release: second episode of January 2027, after "I Stopped Dancing" (date TBC) · Floor: Support (primary), Growth (secondary)</div>
 </div>
 
-<hr>
-
-<div class="content">
-
-  <div class="sort-bar">
-    <span class="sort-label">Sort</span>
-    <button class="sort-btn active" onclick="sortCards(this,'series')">By series</button>
-    <button class="sort-btn" onclick="sortCards(this,'newest')">Newest first</button>
-    <button class="sort-btn" onclick="sortCards(this,'oldest')">Oldest first</button>
-  </div>
-
-  <div id="by-series">
-
-  <!-- BENEATH THE SMILE -->
-  <div class="series-section">
-    <div class="series-head beneath">Beneath the Smile Series</div>
-    <div class="episode-card" data-date="2026-07-01" data-series="Beneath the Smile">
-      <div class="ep-num">Guest · Beneath the Smile Ep 1</div>
-      <div class="ep-title">When Home Is Not Your Sanctuary — Ama Karikari</div>
-      <div class="ep-meta">Guest · Basement floor · Ep 1</div>
-      <div class="ep-date">Added 1 Jul 2026</div>
-      <a class="ep-link" href="ama-karikari.html">Open Capture Sheet →</a>
-    </div>
-  </div>
-
-  <!-- GUEST EPISODES -->
-  <div class="series-section">
-    <div class="series-head guest">Guest Episodes</div>
-
-    <div class="episode-card" data-date="2026-12-13" data-series="Guest">
-      <div class="ep-num">Guest Episode <span class="tag-new">New</span></div>
-      <div class="ep-title">You've Built a Career. Have You Built a Power Network? — Lucy Quist</div>
-      <div class="ep-meta">Guest · Floor: Support (primary), Growth (secondary) · Thumbnail: WHO WILL FIGHT FOR YOU?</div>
-      <div class="ep-date">Added 13 Dec 2026</div>
-      <a class="ep-link" href="lucy-quist-power-network.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-10-25" data-series="Guest">
-      <div class="ep-num">Guest Episode</div>
-      <div class="ep-title">Your Body Doesn't Know You're the CEO — Dr. Ena Tychus</div>
-      <div class="ep-meta">Guest · Floor: Foundation (primary), Support · Thumbnail: Your Body Doesn't Know You're the CEO</div>
-      <div class="ep-date">Added 25 Oct 2026</div>
-      <a class="ep-link" href="ena-tychus.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-07-30" data-series="Guest">
-      <div class="ep-num">Guest Episode</div>
-      <div class="ep-title">You Think You Have Time — Elsie Akinsanya</div>
-      <div class="ep-meta">Guest · Growth + Foundation floor</div>
-      <div class="ep-date">Added 30 Jul 2026</div>
-      <a class="ep-link" href="elsie-akinsanya.html">Open Capture Sheet →</a>
-    </div>
-  </div>
-
-  <!-- SOLO EPISODES -->
-  <div class="series-section">
-    <div class="series-head solo">Solo Episodes</div>
-
-    <div class="episode-card" data-date="2026-12-10" data-series="Solo">
-      <div class="ep-num">Solo Episode <span class="tag-new">New</span></div>
-      <div class="ep-title">I Stopped Dancing Because Work Was Going Badly</div>
-      <div class="ep-meta">Uche Ofodile · New Year episode · Floor: Recovery (primary), Foundation (secondary) · Thumbnail: I STOPPED DANCING (TBC)</div>
-      <div class="ep-date">Added 10 Dec 2026</div>
-      <a class="ep-link" href="stopped-dancing.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-11-14" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">Bring Your Authentic Self to Work. Really?</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Presence (primary), Foundation (secondary) · Thumbnail: WHICH VERSION OF YOU?</div>
-      <div class="ep-date">Added 14 Nov 2026</div>
-      <a class="ep-link" href="which-version-of-you.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-11-13" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">Are Successful Women Having a Midlife Crisis?</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Growth (primary), Presence (secondary) · Thumbnail: IS THIS IT? (TBC)</div>
-      <div class="ep-date">Added 13 Nov 2026</div>
-      <a class="ep-link" href="midlife-crisis.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-10-25" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">What Do I Actually Owe Another Woman?</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Presence (primary), Support · Thumbnail: SUPPORT ISN'T AN AUTOMATIC YES</div>
-      <div class="ep-date">Added 25 Oct 2026</div>
-      <a class="ep-link" href="what-do-i-owe-her.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-08-17" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">Nobody Told Me When to Stop Saying Yes (At Work)</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Foundation (primary), Presence (secondary) · Thumbnail: STOP SAYING YES · EP TBC</div>
-      <div class="ep-date">Added 17 Aug 2026</div>
-      <a class="ep-link" href="nobody-told-me-when-to-stop-saying-yes.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-08-17" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">Don't Burn Down the Building. It Was Never About You.</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Foundation + Basement · Thumbnail: When You Take It Personally</div>
-      <div class="ep-date">Added 17 Aug 2026</div>
-      <a class="ep-link" href="when-you-take-it-personally.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-08-09" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">Why We Mistake Seriousness for Leadership</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Foundation + Recovery + Presence</div>
-      <div class="ep-date">Added 9 Aug 2026</div>
-      <a class="ep-link" href="joy-is-a-leadership-strategy.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-07-19" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">Apparently, I Had Terms and Conditions</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Presence</div>
-      <div class="ep-date">Added 19 Jul 2026</div>
-      <a class="ep-link" href="apparently-terms-and-conditions.html">Open Capture Sheet →</a>
-    </div>
-
-    <div class="episode-card" data-date="2026-07-01" data-series="Solo">
-      <div class="ep-num">Solo Episode</div>
-      <div class="ep-title">I Thought I Knew What Being a Role Model Meant</div>
-      <div class="ep-meta">Uche Ofodile · Floor: Presence</div>
-      <div class="ep-date">Added 1 Jul 2026</div>
-      <a class="ep-link" href="role-modeling.html">Open Capture Sheet →</a>
-    </div>
-
-  </div>
-
-  <!-- DETOURS -->
-  <div class="series-section">
-    <div class="series-head detours">Detours Series</div>
-
-    <div class="episode-card" data-date="2026-08-16" data-series="Detours">
-      <div class="ep-num">Guest Episode</div>
-      <div class="ep-title">What No One Tells You About Becoming CEO — Laureine Guilao</div>
-      <div class="ep-meta">Guest · Growth + Foundation floor · Thumbnail: YOU STILL HAVE A BOSS</div>
-      <div class="ep-date">Added 16 Aug 2026</div>
-      <a class="ep-link" href="laureine-guilao.html">Open Capture Sheet →</a>
-    </div>
-  </div>
-
-  <!-- THE FINANCIAL FLOOR -->
-  <div class="series-section">
-    <div class="series-head financial">The Financial Floor Series</div>
-
-    <div class="episode-card" data-date="2026-10-13" data-series="The Financial Floor">
-      <div class="ep-num">Guest · Financial Floor Part 2</div>
-      <div class="ep-title">You're Successful. So Why Don't You Feel Financially Free? — Lisa Aladekomo</div>
-      <div class="ep-meta">Guest · Floor: Foundation (primary), Presence + Support · Thumbnail: TBC</div>
-      <div class="ep-date">Added 13 Oct 2026</div>
-      <a class="ep-link" href="youre-successful.html">Open Capture Sheet →</a>
-    </div>
-
-  </div>
-
-  </div>
-
-  <div id="by-date" class="series-section"></div>
-
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab(this,'overview')">Overview</button>
+  <button class="tab-btn" onclick="showTab(this,'tolu')">Tolu</button>
+  <button class="tab-btn" onclick="showTab(this,'clips')">Clip Markers</button>
+  <button class="tab-btn" onclick="showTab(this,'chapters')">Chapters</button>
+  <button class="tab-btn" onclick="showTab(this,'shownotes')">Show Notes</button>
+  <button class="tab-btn" onclick="showTab(this,'social')">Social</button>
+  <button class="tab-btn" onclick="showTab(this,'linkedin')">LinkedIn</button>
+  <button class="tab-btn" onclick="showTab(this,'handoff')">Handoff</button>
 </div>
 
-<div class="footer">
-  The Smile Collective · Don't Let The Smile Fool You · Internal Use
+<!-- ═════════ 1. OVERVIEW ═════════ -->
+<div class="tab-panel active" id="overview">
+  <div class="print-title">1. Overview</div>
+
+  <div class="section-head">Core Message</div>
+  <div class="field"><div class="field-label">Spine</div><div class="field-value"><p>We spend years building the experience and credibility it takes to reach senior positions. Have we invested as much in the relationships that will help us keep our influence and realise our ambitions? Lucy read in the Financial Times about a CEO whose "kitchen table" of powerful friends made the phone calls and fought for him to be reinstated. It made her ask who is at her own table, who would go to battle for her, and whose table she sits at. The conversation explores a different kind of support: people who will actively use their influence on your behalf, and for whom you are prepared to do the same. It covers how we recognise, use, keep and extend professional power.</p><ol><li><strong>There are two kinds of support.</strong> The people who comfort you, and the people with power who will use it for you, in a crisis and when there is an opportunity.</li><li><strong>Women underestimate the power of their roles.</strong> We personalise setbacks, carry shame, and leave quietly, often into roles that may not make full use of their accumulated experience.</li><li><strong>A kitchen table is built deliberately, over years.</strong> Plan your own next move as seriously as the company's, recognise when someone is offering to back you, and be someone else's power person too.</li></ol></div></div>
+  <div class="field"><div class="field-label">The Distinction</div><div class="field-value">Most content on this subject is about networking, mentorship or sponsorship. This episode asks what sits beyond all three: who would actually pick up the phone and call the board for you, and what have you done to build that?</div></div>
+  <div class="field"><div class="field-label">Operating Principle</div><div class="field-value">"Not everybody is your kitchen table." Friendly is good, but a kitchen table is people with power who will use it for you, and who know you will use yours for them.</div></div>
+  <div class="field"><div class="field-label">The Cost</div><div class="field-value">Without that table, experienced women fall off a cliff after their biggest role. They are not considered for what comes next, they take setbacks as personal failures, and they step back into work they could have done twenty years earlier.</div></div>
+
+  <div class="section-head">This Episode Is Not About</div>
+  <div class="field"><div class="field-label">Guardrails for everyone marketing this episode</div><div class="field-value alert"><ul>
+    <li>Not about NVIDIA, Jensen Huang or the scandal. The news story is the trigger only. Never put NVIDIA or Jensen in a title, thumbnail or caption, and never comment on what he did.</li>
+    <li>Not anti-coaching. Both Uche and Lucy say coaching is valuable. The point is that it shouldn't be the only option for an experienced executive.</li>
+    <li>Not men versus women, and not friends versus allies. Lucy says plainly that your kitchen table should include men, and that some of it may be your friends.</li>
+    <li>Not networking tips. It is about power, not contacts.</li>
+    <li>Not about Uche's own employer or next role. Never caption or clip anything to suggest Uche lacks backing at work or is looking for a move.</li>
+    <li>Not about Lucy's job search. Her examples illustrate the point; don't frame the episode around her plans.</li>
+  </ul></div></div>
+
+  <div class="section-head">Audience Promise</div>
+  <div class="field"><div class="field-label">What a senior woman leaves with</div><div class="field-value">A clear way to look at her own support: who comforts her, and who would use their power for her. And a few things to start doing now, before she needs them.</div></div>
+
+  <div class="section-head">Episode Details</div>
+  <div class="field"><div class="field-label">Full Title</div><div class="field-value">You've Built a Career. Have You Built a Power Network? With Lucy Quist</div></div>
+  <div class="field"><div class="field-label">Thumbnail Text (EN)</div><div class="field-value">WHO WILL FIGHT FOR YOU? Only text on the image. Test at mobile size.</div></div>
+  <div class="field"><div class="field-label">French Title (written for the French audience, not translated)</div><div class="field-value">Qui sont vos véritables alliés dans votre carrière ? Avec Lucy Quist | Derrière le Sourire</div></div>
+  <div class="field"><div class="field-label">Thumbnail Text (FR)</div><div class="field-value">QUI SE BAT POUR VOUS ? Only text on the image. Test at mobile size.</div></div>
+  <div class="field"><div class="field-label">Format</div><div class="field-value">Guest conversation. Lucy Quist, returning guest and Uche's former colleague. Cold open, then chronological.</div></div>
+  <div class="field"><div class="field-label">Floor Connection</div><div class="field-value">Support (primary): the episode redefines support as two things, emotional support and people with power who will use it for you. Growth (secondary): the kitchen table also opens doors, and needs a personal roadmap behind it.</div></div>
+
+  <div class="section-head">Recording Review</div>
+  <div class="field"><div class="field-label">What Landed Better Than the Guide</div><div class="field-value"><p>Lucy brought far more than the guide expected. Her answer to "could a woman have survived this?" goes beyond gender to the ecosystem that chooses men's performance first. Her test before taking any job, whether there is "a system that's willing me to succeed", was not in the guide at all.</p><p>The humour holds the conversation together: "Jensen you" as a verb, "penny is still dropping for me", "unicorns and ice cream", "listen to the podcast".</p><p>Uche's real-time reflection at 01:05: "It's a revelation today. Sorry. I'm in my head right now." That moment is the episode.</p></div></div>
+  <div class="field"><div class="field-label">Where the Recording Diverged — Worth Keeping</div><div class="field-value"><p>The Vodafone story (13:42). It was Lucy, not a boss, who read Uche's body language and told her the men wouldn't care. Every clip label and caption must reflect this.</p><p>The Benin story was not told. Nothing about Benin goes into any material for this episode.</p><p>The coaching cliff (38:42 to 46:45) came up unplanned and is the most provocative section. It stays in the episode and becomes a Smile Moment.</p><p>Power introductions (01:12:43): Lucy's board chair who describes her "in power terms only". The most practical idea in the episode.</p><p>The Canada story (01:22:32), the man who said "we'll back you" and Lucy never followed up. The natural close.</p></div></div>
+  <div class="field"><div class="field-label">Spontaneous Lines to Preserve — Exact Wording</div><div class="field-value"><ol>
+    <li>Uche: "industrial strength kind of supports" (02:45)</li>
+    <li>Lucy: "Own it. Own it. Own it." (13:03)</li>
+    <li>Lucy: "I don't want your support." (about 20:18)</li>
+    <li>Uche: "What interests my boss must fascinate me." (20:49)</li>
+    <li>Uche: "Penny is still dropping for me." (29:50)</li>
+    <li>Uche: "Who are the people who can help Jensen you? Let me use that as a verb." (31:04)</li>
+    <li>Uche: "Don't even know a male executive coach." (40:05)</li>
+    <li>Uche: "Friendly is a different table." (50:47)</li>
+    <li>Uche: "Unicorns and ice cream." (55:28)</li>
+    <li>Uche: "It's a revelation today. Sorry. I'm in my head right now." (01:05:23)</li>
+    <li>Uche: "Don't be like us." (01:10:17)</li>
+    <li>Uche: "We're still in construction." (01:10:28)</li>
+    <li>Uche: "Listen to the podcast." (01:19:12)</li>
+    <li>Uche: "So and therefore what?" (01:20:38)</li>
+    <li>Uche: "Close mouths don't get fed." (01:24:25)</li>
+  </ol></div></div>
+
+  <div class="section-head">Pull Quotes</div>
+  <div class="field"><div class="field-label">Quote Candidates — Exact Words from Recording</div><div class="field-value"><ol>
+    <li>Lucy: "Not everybody is your kitchen table."</li>
+    <li>Lucy: "That kitchen table has to be an action based kitchen table, not a talk table. It can't be a talk shop."</li>
+    <li>Lucy: "I don't think we fully appreciate the power that comes with the roles."</li>
+    <li>Lucy: "It is not shameful for something to not work out in life."</li>
+    <li>Lucy: "For some levels, you need a power network."</li>
+    <li>Lucy: "There are more people than we realise who are willing to support your agenda and be part of your kitchen table."</li>
+    <li>Uche: "Who's helping you fulfill your own ambitions for yourself?"</li>
+  </ol></div></div>
+  <div class="field"><div class="field-label">Strongest Single Line for Quote Graphic</div><div class="field-value">"Not everybody is your kitchen table." — Lucy Quist</div></div>
+
+  <div class="section-head">Additional Uses & Companion Resource</div>
+  <div class="field"><div class="field-label">Decision</div><div class="field-value"><p>Companion resource: No. Lucy's three questions are the resource: who is at my kitchen table, who will go to battle for me, and who am I there for.</p><p>Community series: three weekly prompts (see Social).</p><p>Release timing: second January episode. Uche's closing line, "Start building your kitchen table today. Make this your resolution for 2027", works as the call to action.</p><p>Smile Moments: the kitchen table definition and how we introduce other women in Wave 1; the coaching cliff in reserve.</p></div></div>
+</div>
+
+<!-- ═════════ 2. TOLU ═════════ -->
+<div class="tab-panel" id="tolu">
+  <div class="print-title">2. Tolu — Edit Notes</div>
+  <div class="section-head">Edit Instructions</div>
+  <div class="field"><div class="field-label">Start Here</div><div class="field-value alert"><ul>
+    <li>Build the cold open first (below). No music under it, or a very light underscore only. Uche reviews it on its own before the full edit.</li>
+    <li>Cut 21:05 to 25:29: the "thieves" interview story and the door interruption.</li>
+    <li>Remove the company name at 54:01 to 54:26 (one "strawberry"). No bleep. Keep the story.</li>
+    <li>Preserve chronology. Don't cut extra material to hit a runtime.</li>
+    <li>Where a cut makes an awkward join, flag it for Uche rather than cutting more.</li>
+    <li>Submit the first cut for review before any further substantive cuts.</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">Overall Instruction</div><div class="field-value">A rich conversation between two people who know each other well and are working something out together. Remove false starts, unnecessary fillers and repetition. Do not remove laughter, natural reactions or meaningful pauses. Avoid editing every sentence into perfect speech. All timestamps refer to the raw recording; use the dialogue cues to find exact cut points.</div></div>
+  <div class="field"><div class="field-label">Tone to Preserve</div><div class="field-value">Warm, candid, occasionally funny. Two experienced executives who have known each other for years. The familiarity is part of the episode.</div></div>
+  <div class="field"><div class="field-label">Edit for Three Questions</div><div class="field-value"><ol><li>Does the cold open make a stranger want to keep listening?</li><li>Is each section adding something new, or circling back to a point already made?</li><li>Does it still sound like a conversation, not a presentation?</li></ol></div></div>
+  <div class="field"><div class="field-label">Runtime</div><div class="field-value">About 70 to 74 minutes is expected, but it is a guide, not a target. The instructions below take priority over any duration.</div></div>
+
+  <div class="section-head">Cold Open (before the bumper)</div>
+  <div class="field"><div class="field-label">About 75 to 85 seconds at natural pace · original recorded dialogue</div><div class="field-value"><p><strong>Uche (01:16:17):</strong> "Support comes in many flavors… that support of your girls who are also VPs and CEOs and can relate to whatever you're going through, that is important. But this next level of thing… who's going to make these phone calls when there's an issue? If there's an issue and you need people to call the board, who are those people calling the board on your behalf? Or if there's a new opportunity, who's calling those same board directors on your behalf?"</p><p><strong>Lucy (50:10 to 50:44):</strong> "Not everybody is your kitchen table. The fact that they're your friend or your acquaintance or business contact, whatever category, doesn't instantly make them your kitchen table. And by the way, kitchen table people may not all be your best friends. The kitchen table people are some serious players that have the power and will use the power and know that you will use your power for them too. It can't just be a friendly table."</p><p><strong>Uche (50:47):</strong> "Friendly is a different table. It's not this table."</p><p>Then the bumper, then the main episode from 00:08. Clean Lucy's crosstalk under Uche (01:16:27 to 01:16:37) and Uche's "Ha ha" and "Mm-hmm" under Lucy (50:16 to 50:32). If the trim inside Lucy's sentence sounds stitched, leave the full sentence in.</p><p>Remove the repeated wording around calling the board in Uche's section, but keep both scenarios: a crisis and a new opportunity. Do not speed up the delivery to shorten it.</p></div></div>
+
+  <div class="section-head">Level 1 — Non-Negotiable</div>
+  <div class="field"><div class="field-label">Always</div><div class="field-value alert"><ul>
+    <li>No company name survives at 54:01 to 54:26, in the episode or any clip.</li>
+    <li>Mandatory before publication: verify the Financial Times article Lucy refers to. (The reinstatement on 23 Nov 2026 and the forfeited stock and $1 salary have been checked.)</li>
+    <li>21:05 to 25:29 is gone, including the door interruption and dead air.</li>
+    <li>00:00 to 00:07 camera check is gone.</li>
+    <li>Nothing added in the edit names Uche's employer or comments on the NVIDIA story.</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">Restart Marker — "strawberry", 54:01 to 54:26</div><div class="field-value alert"><p>Remove the company name only. Do not edit the story or the exchange.</p><p>Remove: "of Barclays"; "at Barclays" from "Who do you know at Barclays?" (keep "Who do you know?"); the aside "Sorry, I'm using Barclays. We'll strawberry that out. Okay, go ahead."; and Lucy's "No no it's fine", which answers the aside. Keep the rest of Lucy's response as recorded.</p><p>Should play approximately: <em>Uche:</em> "I think there are a lot of women who are still reluctant to say, you know what, I want to be the group CEO. That's what I want. Kitchen table." <em>Lucy:</em> "How do we get there? Exactly." <em>Uche:</em> "Who do you know? Who's on the board? How can you help me make this happen? What do you say to that?" <em>Lucy:</em> continues with her response about shame. No bleep. Check the audio joins.</p></div></div>
+  <div class="field"><div class="field-label">The Big Cut — 21:05 to 25:29</div><div class="field-value alert">Bridge from Lucy's "Smart. That is smart." (21:03) to Uche's "We need to be very clear about organisations that align with our values" (25:30). If the join doesn't work naturally, use Lucy's contribution at 25:52 as the continuation. Check audio and video continuity.</div></div>
+
+  <div class="section-head">Level 2 — Section-by-Section</div>
+  <div class="field"><div class="field-label">1. Opening and Lucy's catalyst (00:00–05:38) · TIGHTEN</div><div class="field-value"><ul>
+    <li>00:08 to 00:50: keep the welcome and returning-guest exchange. Remove repeated "it's been a while" and false starts.</li>
+    <li>00:50 to 01:10: keep the opening observation about standards, founders, performance and share price.</li>
+    <li>01:18 to 01:47: tighten the group chat and FT setup.</li>
+    <li>01:47 to 03:10: keep the book reference, girlfriends and parents, "industrial strength kind of supports" and "I genuinely don't know the answer to that today."</li>
+    <li>03:10 to 03:38: tighten Lucy's lead-in. Remove the "gawking" qualification if the join works.</li>
+    <li>03:38 to 05:38: PROTECT Lucy's story of the US CEO with her own kitchen table, and the table "clearly populated by powerful people."</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">2. Would a woman have survived? (05:38–11:23) · TIGHTEN</div><div class="field-value"><ul>
+    <li>05:38 to 06:35: remove the repeated "we'll come to that". Tighten Uche's question.</li>
+    <li>06:39 to 07:44: keep Lucy's "absolutely not", no equivalent example, and character standards.</li>
+    <li>07:44 to 08:19: tighten the repeated explanation about publicly displayed behaviour.</li>
+    <li>08:19 to 09:01: keep Uche's exceptional performance point, including her observation at 08:49 that for women performance often isn't what's used to judge whether they keep the job. Remove false starts only. Lucy's "Exactly" at 09:01 responds to it.</li>
+    <li>09:01 to 10:22: PROTECT Lucy on the ecosystem that chooses his performance over hers.</li>
+    <li>10:22 to 11:23: keep the book events example and the question. Remove repeated "we'll talk about this later."</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">3. Power, Vodafone, personalising failure (11:23–16:28) · PROTECT</div><div class="field-value">Keep Lucy on undervaluing the power of the role; Uche's former boss saying she didn't lean into her power; "Own it"; the long game; the Vodafone story with Lucy's part in it; Lucy on perfect performance and "not on me". Clean fillers and overlapping acknowledgements only.</div></div>
+  <div class="field"><div class="field-label">4. Does the organisation want you to succeed? (16:28–25:52)</div><div class="field-value"><ul>
+    <li>16:28 to 18:18: keep Lucy on the internal ecosystem and people putting their credibility on the table.</li>
+    <li>18:22 to 18:51: keep Uche's "how do I do that?"</li>
+    <li>18:51 to 20:18: PROTECT "how would you deal with traitors?" and "I don't want your support… own this."</li>
+    <li>20:18 to 21:04: keep the boss's interest and "what interests my boss must fascinate me."</li>
+    <li>21:05 to 25:29: CUT (see Level 1).</li>
+    <li>25:30 to 25:52: resume on values alignment and paying attention.</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">5. Roadmaps and future opportunities (25:52–33:07) · LIGHT TIGHTENING</div><div class="field-value"><ul>
+    <li>25:52 to 27:09: PROTECT the kitchen table as a route to the next role.</li>
+    <li>27:09 to 28:37: shorten Uche's corporate roadmap example. Keep the contrast between planning for the company and for yourself. "Just the other day" can go if it sounds dated.</li>
+    <li>28:37 to 29:02: keep the two-years exchange.</li>
+    <li>29:02 to 30:35: PROTECT "the penny finally dropped" and "penny is still dropping for me".</li>
+    <li>30:35 to 31:36: keep "Jensen you" and the humour.</li>
+    <li>31:36 to 33:07: PROTECT "I've heard of you" as an invitation.</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">6. Going to battle for someone else (33:07–38:42) · PROTECT</div><div class="field-value">Keep Lucy's pushback story, Uche's employee survey story in full, Lucy on being "a courageous kitchen table person", and Uche's "it's not support at all costs" with her line about not being on that kitchen table.</div></div>
+  <div class="field"><div class="field-label">7. Why experienced women fall off a cliff (38:42–46:45) · SUBSTANTIAL TIGHTENING</div><div class="field-value"><ul>
+    <li>38:42 to 40:44: keep the cliff, coaching as a default, "Don't even know a male executive coach", the Disney example.</li>
+    <li>40:44 to 42:06: tighten Uche's reflection. Keep "you're in rare air" and the next-chapter question.</li>
+    <li>42:08 to 43:52: PROTECT the HR director story and Uche's reactions.</li>
+    <li>43:52 to 44:33: tighten the boards aside and the Fortune 500 clarification.</li>
+    <li>44:33 to 45:21: remove Lucy's additional examples of women offering to help her become a coach; the HR director story has already made the point. Keep Uche's "I see it as part of infrastructure" as the acknowledgement that coaching is valuable.</li>
+    <li>45:21 to 46:45: PROTECT the telecoms example and "decision maker in the front."</li>
+  </ul>Aim to save two to three minutes without losing the argument.</div></div>
+  <div class="field"><div class="field-label">8. What makes someone part of your kitchen table? (46:45–51:19) · PROTECT</div><div class="field-value">Tighten only the list of cities at 46:45 to 47:34. Keep the peer who reappears "on another continent", action table versus talk table, the full definition including "may not all be your best friends" and "friendly is a different table". Keep it in full even though part of it is in the cold open.</div></div>
+  <div class="field"><div class="field-label">9. Reading the room, shame, knowing when to leave (51:19–59:23) · LIGHT TIGHTENING</div><div class="field-value">PROTECT "read the tea leaves". Keep the honesty point. Apply the company-name edit at 54:01 to 54:26. PROTECT Lucy on shame and "unicorns and ice cream". Keep "not a dust off my CV" and the Rolodex. PROTECT "by the time you actually step away, you're broken."</div></div>
+  <div class="field"><div class="field-label">10. Building a power network (59:23–01:06:11) · TIGHTEN</div><div class="field-value"><ul>
+    <li>Shorten the repeated list of positions at 59:23 to 01:00:14.</li>
+    <li>Keep Ellen Johnson Sirleaf. PROTECT building over time and including men.</li>
+    <li>Tighten the repeated "there was a plan in place".</li>
+    <li>Keep the reciprocity and coffee meetings.</li>
+    <li>01:04:07 to 01:04:55: PROTECT Lucy telling her contact she knows he can make the calls. Lucy has confirmed she is comfortable with this.</li>
+    <li>01:04:55 to 01:05:43: PROTECT Uche on hating to ask for help and "It's a revelation today". Don't remove her thinking time.</li>
+    <li>Cut "I was gonna use an example, but I can't." Keep the transition into advice for earlier-career women.</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">11. How to start building it (01:06:11–01:15:40) · PROTECT</div><div class="field-value">Very light editing. 01:09:13 to 01:10:07: remove Lucy's second explanation of the FT article and of discovering that the kitchen table is a real expression. Keep the transition into wanting younger women to have built their tables before they reach senior positions. Keep sponsors, recognising what others see in you, "don't be like us", "still in construction", the uncle, and the full power introductions exchange.</div></div>
+  <div class="field"><div class="field-label">12. Final reflections (01:15:50–01:21:54) · SUBSTANTIAL TIGHTENING</div><div class="field-value"><ul>
+    <li>Keep Uche's reflection and the phone-call questions.</li>
+    <li>Cut 01:17:16 to 01:17:45, the repeated explanation of ambitions and girlfriends.</li>
+    <li>PROTECT fake humility and "what's the worst thing that will happen?"</li>
+    <li>Keep using your access. Remove the repeated coaching reference in Lucy's reply.</li>
+    <li>Keep "listen to the podcast" and "at scale".</li>
+    <li>Keep the diverse table and "and therefore what?"</li>
+    <li>Cut 01:21:07 to 01:21:35, the summary. Resume at Uche inviting Lucy's final thoughts.</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">13. Canada story and close (01:21:54–end) · PROTECT STORY, TIGHTEN SIGN-OFF</div><div class="field-value">Let the Canada story breathe. Remove the ESG aside (01:24:05). Keep "close mouths don't get fed" and the 2027 resolution. Remove "go quietly into the night and become coaches or whatever" and the closing reference to "another scandal".</div></div>
+  <div class="field"><div class="field-label">Pacing Notes</div><div class="field-value">Leave a beat after "I genuinely don't know the answer to that today", after "Not everybody is your kitchen table", and around Uche's "I'm in my head right now". Let the Canada story finish before the sign-off.</div></div>
+
+  <div class="section-head">Keep / Cut</div>
+  <div class="field"><div class="field-label">Moments That Must Not Be Over-Edited</div><div class="field-value"><ul><li>02:45 Industrial strength support</li><li>12:28 Not leaning into your power as CEO</li><li>13:42 The Vodafone story</li><li>19:35 "How would you deal with traitors?"</li><li>28:40 Telling your boss you're staying two years</li><li>29:50 "Penny is still dropping for me"</li><li>31:04 "Jensen you"</li><li>32:50 "I've heard of you" as an invitation</li><li>40:05 The male executive coach exchange</li><li>50:47 "Friendly is a different table"</li><li>54:01 The Group CEO ambition example</li><li>55:28 Unicorns and ice cream</li><li>01:04:36 "I know that you can call anyone for me"</li><li>01:05:01 to 01:05:23 Asking for help, "It's a revelation today"</li><li>01:10:17 "Don't be like us", "We're still in construction"</li><li>01:11:56 The uncle</li><li>01:13:12 Introductions in power terms</li><li>01:17:45 Fake humility</li><li>01:19:12 "Listen to the podcast"</li><li>01:20:38 "And therefore what?"</li><li>01:22:32 The Canada story</li><li>01:24:25 "Close mouths don't get fed"</li></ul></div></div>
+  <div class="field"><div class="field-label">Cut — Remove These</div><div class="field-value"><ul><li>00:00 to 00:07 camera check</li><li>21:05 to 25:29 thieves story and door interruption</li><li>The company name, the "strawberry" aside and Lucy's "No no it's fine"</li><li>"I was gonna use an example, but I can't"</li><li>01:17:16 to 01:17:45 and 01:21:07 to 01:21:35 recaps</li><li>ESG aside, "become coaches or whatever", "another scandal"</li></ul></div></div>
+
+  <div class="section-head">Level 3 — Clips to Deliver, in Waves</div>
+  <div class="field"><div class="field-label">Wave 1 — episode week</div><div class="field-value"><ul><li>LinkedIn: L1 Not Everybody Is Your Kitchen Table (deliver first, Uche needs it Tuesday).</li><li>Instagram launch: Clip 01 Not Everybody Is Your Kitchen Table.</li><li>YouTube Shorts: Clip 06 Two Months In (launch), Clip 02 "I've Heard of You", Clip 04 He Introduces Me in Power Terms.</li><li>Smile Moments: produce 01 Not Everybody Belongs at Your Kitchen Table and 02 How Do We Introduce the Women We Respect? Release 01 in episode week and 02 the following week.</li><li>French: FR 01, FR 02, FR 03. Each cut for TikTok and French YouTube Shorts.</li></ul></div></div>
+  <div class="field"><div class="field-label">Reserve — only once Wave 1 results are in</div><div class="field-value">Smile Moments 03 to 05, English Clips 03, 05, 07 and 08, long cuts LC 1 to LC 3, French FR 04 to FR 06. Uche decides after Wave 1.</div></div>
+</div>
+
+<!-- ═════════ 3. CLIP MARKERS ═════════ -->
+<div class="tab-panel" id="clips">
+  <div class="print-title">3. Clip Markers</div>
+  <div class="note"><strong>Wave 1</strong> clips are edited and released in episode week. <strong>Reserve</strong> clips are only edited if Uche asks after seeing Wave 1 results. Cut each clip separately for each channel. Timestamps are from the raw recording and are estimates; confirm against the audio. Every clip must land cold for someone who has never heard the show.</div>
+
+  <div class="section-head">YouTube Titles — Rules</div>
+  <div class="field"><div class="field-label">For whoever uploads</div><div class="field-value"><ul>
+    <li>Use the titles on each card. For Shorts, under 45 characters is preferred, but clarity matters more than length.</li>
+    <li>Say the point plainly. No teasing, no "you won't believe", no question that hides the answer.</li>
+    <li>Put the most important words first.</li>
+    <li>Don't put the episode name, show name or "Ep" in a Short's title.</li>
+    <li>No emojis, no hashtags in the title.</li>
+    <li>Never use NVIDIA, Jensen or "scandal" in any title or caption. Never name Uche's employer.</li>
+    <li>French titles are written for the French channel, not translated from English. Confirm register.</li>
+  </ul></div></div>
+
+  <div class="section-head">Smile Moments (3 to 15 minutes)</div>
+  <div class="note">Longer highlight segments for YouTube Highlights. Each must stand alone.</div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Smile Moment 01 · Wave 1</span><span class="clip-time">47:34 – 51:19 (raw) · about 3.5 min</span></div>
+    <div class="clip-label">Not Everybody Belongs at Your Kitchen Table</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Not Everybody Belongs at Your Kitchen Table</strong></div>
+    <div class="clip-quote">Opens: "I think first of all, I have a sense that we're a little distracted." Ends: "Friendly is good, but that can't be the objective of the table… Friendly is a different table."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">YouTube Highlights</div>
+    <div class="clip-sub">Note</div><div class="clip-text">The heart of the episode: heads down, the peer who reappears on another continent, action table versus talk table, the full definition.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Smile Moment 02 · Wave 1</span><span class="clip-time">01:12:43 – 01:15:40 (raw) · about 3 min</span></div>
+    <div class="clip-label">How Are We Introducing Other Women?</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>How Do We Introduce the Women We Respect?</strong></div>
+    <div class="clip-quote">Opens: "You know, one of my board chairs said to me…" Ends: "We have to do it. We have to do the work."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">YouTube Highlights</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Keep the full exchange, including "money and power" and "Lucy knows a powerful woman". Don't reduce it to one line.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Smile Moment 03 · Reserve</span><span class="clip-time">16:24 – 21:04 (raw) · about 4.5 min</span></div>
+    <div class="clip-label">Does Your Organisation Actually Want You to Succeed?</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Before You Take the Job, Ask If They Want You to Succeed</strong></div>
+    <div class="clip-quote">Opens: "A system that's willing me to succeed." Ends after Lucy's "Smart. That is smart."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">YouTube Highlights</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Ends on the laugh, not mid-thought. Includes "how would you deal with traitors?" and "I don't want your support."</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Smile Moment 04 · Reserve</span><span class="clip-time">01:22:02 – 01:24:25 (raw) · about 2.5 min</span></div>
+    <div class="clip-label">People May Be Waiting to Support You</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>People May Already Be Waiting to Back You</strong></div>
+    <div class="clip-quote">Opens: "We, and when I say we, I mean women, executive women…" Ends: "So please don't just smile it off and go, Oh, thank you very much."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">YouTube Highlights</div>
+    <div class="clip-sub">Note</div><div class="clip-text">The Canada story. Remove the ESG aside.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Smile Moment 05 · Reserve</span><span class="clip-time">38:42 – 46:45 (raw) · tightened version</span></div>
+    <div class="clip-label">Why Are Experienced Women Leaving the Game?</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Why Are Experienced Women Leaving the Game?</strong></div>
+    <div class="clip-quote">Opens: "A lot of women get to very senior executive positions and almost fall off a cliff." Ends: "Decision maker in the front."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">YouTube Highlights</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Use the tightened episode version. Keep one statement that coaching is valuable. The HR director story is the payoff and must be included.</div></div>
+
+  <div class="section-head">English Clips</div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 01 · Wave 1</span><span class="clip-time">50:10 – 50:51 (raw)</span></div>
+    <div class="clip-label">Not Everybody Is Your Kitchen Table</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Not everybody is your kitchen table</strong></div>
+    <div class="clip-quote">"Not everybody is your kitchen table… kitchen table people may not all be your best friends. The kitchen table people are some serious players that have the power and will use the power."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">Instagram (launch day lead), TikTok English</div>
+    <div class="clip-sub">Length</div><div class="clip-text">40 to 45 seconds. End on Uche's "Friendly is a different table."</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Instagram lead. The YouTube launch Short is Clip 06, so the two platforms open on different ideas.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 02 · Wave 1</span><span class="clip-time">31:36 – 33:07 (raw)</span></div>
+    <div class="clip-label">"I've Heard of You" Is an Invitation</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>"I've heard of you" is an invitation</strong></div>
+    <div class="clip-quote">"Because that sentence I've heard of you is almost an invitation… We're so grateful that the person said they'd heard of us. Oh wow, you've heard of me. Amazing. Nope, that's not enough."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">Instagram, YouTube Shorts</div>
+    <div class="clip-sub">Length</div><div class="clip-text">60 to 75 seconds. Start at "I've met people who will say things to me, oh yeah, I've heard of you."</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Practical and recognisable. Strong for comments.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 03 · Reserve</span><span class="clip-time">56:24 – 57:18 (raw)</span></div>
+    <div class="clip-label">Your Old Career Strategies No Longer Work</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>At this level, don't just send your CV</strong></div>
+    <div class="clip-quote">"It's not a dust off my CV, let me send out my CV. It is a let me go back into my table, have the strategic conversations, and use that table to strategically open the right doors."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">Instagram, YouTube Shorts</div>
+    <div class="clip-sub">Length</div><div class="clip-text">45 to 55 seconds. Start at "The way I used to think about it when I was younger."</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Ends on "that's not how the game is played there."</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 04 · Wave 1</span><span class="clip-time">01:13:12 – 01:14:37 (raw)</span></div>
+    <div class="clip-label">How Powerful People Introduce You</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>He introduces me in power terms only</strong></div>
+    <div class="clip-quote">"Every single time he introduces me… He describes me in power terms only."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">Instagram, YouTube Shorts</div>
+    <div class="clip-sub">Length</div><div class="clip-text">60 to 80 seconds. Through "Lucy knows a powerful woman."</div>
+    <div class="clip-sub">Note</div><div class="clip-text">A different entry point from the kitchen table definition. Release later in the week than Smile Moment 02.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 05 · Reserve</span><span class="clip-time">28:37 – 29:02 (raw)</span></div>
+    <div class="clip-label">"I'm Here for Two Years"</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>He told his boss: I'm here for two years</strong></div>
+    <div class="clip-quote">"They show up, they're even willing to tell their bosses, I'm doing this for two years."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">YouTube Shorts, Instagram</div>
+    <div class="clip-sub">Length</div><div class="clip-text">30 to 40 seconds. Start at "I know people who have come into jobs and they're like, yeah, I'm gonna be here two years."</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Short and sharp. Keep Uche's "Would you say that?"</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 06 · Wave 1</span><span class="clip-time">13:42 – 14:56 (raw)</span></div>
+    <div class="clip-label">Two Months In, Ready to Resign</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Two months in, I was ready to resign</strong></div>
+    <div class="clip-quote">"The first couple of months of me becoming CMO… girl, I was in my mind ready to resign… you had said to me, Girl, you know the guys will not even care."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">YouTube Shorts (launch Short), Instagram, Facebook</div>
+    <div class="clip-sub">Length</div><div class="clip-text">60 to 75 seconds. End on "you're busy feeling ashamed and personalizing this whole thing."</div>
+    <div class="clip-sub">Note</div><div class="clip-text">It was Lucy who said it. Captions must say so. Never name the company or describe it as failing.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 07 · Reserve</span><span class="clip-time">54:26 – 55:54 (raw)</span></div>
+    <div class="clip-label">Is It You? No.</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>A job not working out isn't shameful</strong></div>
+    <div class="clip-quote">"Are you gonna be a fit in every organization or in every role?… Is it you? No… It is not shameful for something to not work out in life."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">Instagram, YouTube Shorts</div>
+    <div class="clip-sub">Length</div><div class="clip-text">50 to 60 seconds. Start at "It's funny you say shame." Keep "unicorns and ice cream".</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Use the edited audio only. The raw file contains the company name.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">Clip 08 · Reserve</span><span class="clip-time">01:22:32 – 01:23:44 (raw)</span></div>
+    <div class="clip-label">The Opportunity I Didn't Recognise</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>He said "we'll back you." I didn't follow up.</strong></div>
+    <div class="clip-quote">"This man literally says that you should figure out more that you can do in Ghana because we'll back you… I didn't follow up. I didn't take his number."</div>
+    <div class="clip-sub">Platform</div><div class="clip-text">Instagram, YouTube Shorts, Facebook</div>
+    <div class="clip-sub">Length</div><div class="clip-text">60 to 75 seconds.</div>
+    <div class="clip-sub">Note</div><div class="clip-text">End on "This is ten years ago."</div></div>
+
+  <div class="section-head">LinkedIn Clip (minimum 75 seconds)</div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">L1 · Wave 1 · Tuesday</span><span class="clip-time">49:14 – 50:51 (raw)</span></div>
+    <div class="clip-label">Not Everybody Is Your Kitchen Table</div>
+    <div class="clip-quote">"Sometimes what we actually need is the kitchen table that goes, okay… so what next? Let's go… That kitchen table has to be an action based kitchen table, not a talk table… Not everybody is your kitchen table."</div>
+    <div class="clip-sub">Length</div><div class="clip-text">About 95 seconds. Native upload for Uche's launch post.</div></div>
+  <div class="note">LinkedIn carries one episode post, on launch Tuesday. The long cuts below are for YouTube, Instagram and Facebook, and for the WhatsApp channel once it is live.</div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">LC 1 · Reserve · Long cut</span><span class="clip-time">16:24 – 18:18 (raw)</span></div>
+    <div class="clip-label">Does Your Organisation Actually Want You to Succeed?</div>
+    <div class="clip-quote">"Internally, you need people to want you to succeed… Will they put their credibility on the table for me?"</div>
+    <div class="clip-sub">Length</div><div class="clip-text">About 110 seconds.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">LC 2 · Reserve · Long cut</span><span class="clip-time">01:12:43 – 01:14:37 (raw)</span></div>
+    <div class="clip-label">How Are We Introducing Other Women?</div>
+    <div class="clip-quote">"He describes me in power terms only… don't you think that audience also walks away thinking Lucy knows a powerful woman?"</div>
+    <div class="clip-sub">Length</div><div class="clip-text">About 110 seconds. Overlaps Smile Moment 02; use only if the Smile Moment isn't released.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">LC 3 · Reserve · Long cut</span><span class="clip-time">01:04:07 – 01:05:43 (raw)</span></div>
+    <div class="clip-label">Asking Powerful People to Make Phone Calls for You</div>
+    <div class="clip-quote">"I know that you can call anyone. So I'm just reminding you that I know that you can call anyone for me."</div>
+    <div class="clip-sub">Length</div><div class="clip-text">About 95 seconds, through Uche's "It's a revelation today." Lucy has confirmed she is comfortable with the 12-month line.</div></div>
+
+  <div class="section-head">French Clips (TikTok + French YouTube Shorts)</div>
+  <div class="note">Chosen for the French audience, not mirrored from the English Wave 1. Cut from the French version; timestamps refer to the English recording. Introduce the kitchen table as "un cercle d'alliés prêts à mobiliser leur influence pour vous", then use "cercle d'alliés" throughout. Avoid "cercle de pouvoir". Keep the distinction clear between soutien, alliés and influence.</div>
+
+  <div class="field"><div class="field-label">The Test</div><div class="field-value">This episode is an early experiment in packaging Derrière le Sourire for its own audience. Compare FR 01 (personal vulnerability) with FR 02 (executive power) on the same measure: views and retention 7 days after each release, not total views on a given date. Report the result to Uche.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">FR 01 · Episode week, Tuesday</span><span class="clip-time">54:26 – 55:54 (EN ref)</span></div>
+    <div class="clip-label">Quitter un poste</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Quitter un poste n'est pas un échec personnel</strong></div>
+    <div class="clip-quote">"Is it you? No… It is not shameful for something to not work out in life."</div>
+    <div class="clip-sub">Length</div><div class="clip-text">45 to 60 seconds. Edited audio only.</div>
+    <div class="clip-sub">Note</div><div class="clip-text">Lead French clip, out within 48 hours of the English drop.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">FR 02 · Episode week, Thursday</span><span class="clip-time">11:23 – 12:21 (EN ref)</span></div>
+    <div class="clip-label">Le pouvoir du poste</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Mesurons-nous vraiment le pouvoir que nous avons ?</strong></div>
+    <div class="clip-quote">"I don't think we fully appreciate the power that comes with the roles."</div>
+    <div class="clip-sub">Length</div><div class="clip-text">45 to 55 seconds.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">FR 03 · Episode week, Saturday</span><span class="clip-time">49:14 – 50:51 (EN ref)</span></div>
+    <div class="clip-label">Le cercle d'alliés</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Qui sont vos véritables alliés ?</strong></div>
+    <div class="clip-quote">Action table versus talk table, and "not everybody is your kitchen table".</div>
+    <div class="clip-sub">Length</div><div class="clip-text">50 to 60 seconds.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">FR 04 · Reserve</span><span class="clip-time">01:12:43 – 01:14:37 (EN ref)</span></div>
+    <div class="clip-label">Parler des femmes que nous admirons</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Comment parlons-nous des femmes que nous admirons ?</strong></div>
+    <div class="clip-quote">The board chair who introduces Lucy in terms of her power.</div>
+    <div class="clip-sub">Length</div><div class="clip-text">50 to 60 seconds.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">FR 05 · Reserve</span><span class="clip-time">16:24 – 20:18 (EN ref)</span></div>
+    <div class="clip-label">Une entreprise qui veut votre réussite</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Votre entreprise veut-elle vraiment vous voir réussir ?</strong></div>
+    <div class="clip-quote">"A system that's willing me to succeed… I don't want your support."</div>
+    <div class="clip-sub">Length</div><div class="clip-text">55 to 70 seconds.</div></div>
+
+  <div class="clip-card"><div class="clip-top"><span class="clip-num">FR 06 · Reserve</span><span class="clip-time">01:22:32 – 01:24:25 (EN ref)</span></div>
+    <div class="clip-label">Quelqu'un était prêt</div>
+    <div class="clip-sub">YouTube title</div><div class="clip-text"><strong>Et si quelqu'un était déjà prêt à vous soutenir ?</strong></div>
+    <div class="clip-quote">The Canada story.</div>
+    <div class="clip-sub">Length</div><div class="clip-text">60 to 75 seconds. Remove the ESG aside.</div></div>
+
+  <div class="section-head">Do Not Clip</div>
+  <div class="clip-card donot"><div class="clip-label">Anything from 54:01 to 54:26 in the raw file</div><div class="clip-text">Contains the company name. Clips from this stretch must use the edited audio.</div></div>
+  <div class="clip-card donot"><div class="clip-label">"Not that you would ever be in this kind of situation, Lucy" (31:34)</div><div class="clip-text">Out of context it links Lucy to the scandal. Only inside the full episode.</div></div>
+  <div class="clip-card donot"><div class="clip-label">"I would not have been on the kitchen table of this guy" as a standalone (37:55)</div><div class="clip-text">A judgement of a named person. Only inside the full episode.</div></div>
+  <div class="clip-card donot"><div class="clip-label">Uche's former boss saying she didn't lean into her power, as a standalone (12:28)</div><div class="clip-text">Out of context it reads as a statement about her current employer. Only inside the full episode.</div></div>
+  <div class="clip-card donot"><div class="clip-label">The employee survey story as a standalone (35:02)</div><div class="clip-text">A hiring dispute at a company. Only inside the full episode.</div></div>
+  <div class="clip-card donot"><div class="clip-label">"Could a woman have survived this?" with Jensen named</div><div class="clip-text">Don't build a clip whose hook is the scandal, in English or French.</div></div>
+</div>
+
+<!-- ═════════ 4. CHAPTERS ═════════ -->
+<div class="tab-panel" id="chapters">
+  <div class="print-title">4. Chapters</div>
+  <div class="section-head">Episode Chapters</div>
+  <div class="note">Draft titles with raw timestamps. Confirm timestamps from Tolu's edit before publishing.</div>
+  <div class="chapter-row"><span class="chapter-time">00:00</span><span class="chapter-title">Who will fight for you?</span></div>
+  <div class="chapter-row"><span class="chapter-time">03:10</span><span class="chapter-title">What is a kitchen table?</span></div>
+  <div class="chapter-row"><span class="chapter-time">05:38</span><span class="chapter-title">Would a woman have survived?</span></div>
+  <div class="chapter-row"><span class="chapter-time">11:23</span><span class="chapter-title">Owning your power</span></div>
+  <div class="chapter-row"><span class="chapter-time">16:24</span><span class="chapter-title">Does your organisation want you to succeed?</span></div>
+  <div class="chapter-row"><span class="chapter-time">25:52</span><span class="chapter-title">Planning your own next move</span></div>
+  <div class="chapter-row"><span class="chapter-time">31:36</span><span class="chapter-title">"I've heard of you"</span></div>
+  <div class="chapter-row"><span class="chapter-time">33:07</span><span class="chapter-title">Going to battle for someone else</span></div>
+  <div class="chapter-row"><span class="chapter-time">38:42</span><span class="chapter-title">Why experienced women fall off a cliff</span></div>
+  <div class="chapter-row"><span class="chapter-time">47:34</span><span class="chapter-title">Not everybody is your kitchen table</span></div>
+  <div class="chapter-row"><span class="chapter-time">52:32</span><span class="chapter-title">Shame, ambition and knowing when to leave</span></div>
+  <div class="chapter-row"><span class="chapter-time">59:23</span><span class="chapter-title">Building your power network</span></div>
+  <div class="chapter-row"><span class="chapter-time">01:06:11</span><span class="chapter-title">Start building your kitchen table now</span></div>
+  <div class="chapter-row"><span class="chapter-time">01:12:43</span><span class="chapter-title">How we introduce each other</span></div>
+  <div class="chapter-row"><span class="chapter-time">01:22:02</span><span class="chapter-title">People may already be waiting to support you</span></div>
+</div>
+
+<!-- ═════════ 5. SHOW NOTES ═════════ -->
+<div class="tab-panel" id="shownotes">
+  <div class="print-title">5. Show Notes</div>
+  <div class="note">Not a recap. Each version leads with the idea and names the key messages a listener should leave with.</div>
+
+  <div class="section-head">Key Messages (shared by every version)</div>
+  <div class="field"><div class="field-label">What the listener should leave with</div><div class="field-value"><ol>
+    <li>Having people who comfort you and having people who will use their power for you are not the same thing.</li>
+    <li>Many senior women underestimate the power that comes with their roles, and what that power is for.</li>
+    <li>Before you take a role, ask whether the system around it wants you to succeed.</li>
+    <li>When a role doesn't work out, it is not shameful. Shame keeps us in situations too long.</li>
+    <li>A kitchen table is built deliberately, over years, and it includes being someone else's power person.</li>
+  </ol></div></div>
+
+  <div class="section-head">YouTube</div>
+  <div class="note">The first two lines show before "more", so they carry the hook. Chapters must start at 00:00 to appear on the timeline.</div>
+  <div class="field"><div class="field-label">Title</div><div class="field-value">You've Built a Career. Have You Built a Power Network? With Lucy Quist</div></div>
+  <div class="field"><div class="field-label">Description</div><div class="field-value">
+    <p>Who would pick up the phone and call the board on your behalf? Not just when something goes wrong, but when there's an opportunity.</p>
+    <p>Lucy Quist is back on Don't Let The Smile Fool You, and this time we're talking about a very different kind of support. A message in one of our group chats made us both ask whether we had built the relationships that help us keep our influence and realise our ambitions.</p>
+    <p>As Lucy puts it: "We keep talking about our network and our networking in very sort of light terms. Let's call it what it is. For some levels, you need a power network."</p>
+    <p>We talk about:<br>• The difference between emotional support and people who will use their influence for you<br>• Understanding the power that comes with your position<br>• What to look for before accepting a senior executive role<br>• Why experienced women step away from positions of influence<br>• Planning your own future as seriously as you plan for the business<br>• Asking for help and using the access you already have<br>• How we introduce, position and speak up for one another</p>
+    <p>Lucy's first episode: [insert link].</p>
+    <p>Chapters<br>[insert confirmed chapters from Tab 4, starting 00:00]</p>
+    <p>#Leadership #WomenInLeadership #DontLetTheSmileFoolYou</p>
+  </div></div>
+
+  <div class="section-head">Spotify and Apple Podcasts</div>
+  <div class="field"><div class="field-label">Description</div><div class="field-value">
+    <p>I've always believed that support is not soft. But a conversation with Lucy Quist made me ask whether I needed to rethink what support actually means.</p>
+    <p>Who are the people who will use their influence on your behalf, open doors for you and help you realise your ambitions? And whose ambitions are you helping to realise? Lucy joins me again for a candid conversation about power, shame and the relationships that keep you in the room.</p>
+    <p>We're both still building our kitchen tables.</p>
+  </div></div>
+
+  <div class="section-head">French YouTube Channel — Derrière le Sourire</div>
+  <div class="note">Written independently of the English version. Do not lead with the corporate controversy. Francophone team: check local register only; do not retranslate.</div>
+  <div class="field"><div class="field-label">Title</div><div class="field-value">Qui sont vos véritables alliés dans votre carrière ? | Avec Lucy Quist</div></div>
+  <div class="field"><div class="field-label">Thumbnail</div><div class="field-value">QUI SE BAT POUR VOUS ?</div></div>
+  <div class="field"><div class="field-label">Description</div><div class="field-value">
+    <p>Qui serait prêt à décrocher son téléphone pour défendre votre candidature, vous ouvrir une porte ou prendre votre défense auprès d'un conseil d'administration ?</p>
+    <p>J'ai toujours accordé beaucoup d'importance au soutien dans mon parcours professionnel. Mais une conversation avec mon amie et ancienne collègue Lucy Quist m'a amenée à réfléchir à une autre forme de soutien : ces personnes qui sont prêtes à mobiliser leur influence pour nous, et pour lesquelles nous sommes prêtes à en faire autant.</p>
+    <p>Pourquoi consacrons-nous autant d'énergie à la réussite de nos entreprises, et parfois si peu à la préparation de notre propre avenir professionnel ?</p>
+    <p>Avec Lucy, nous abordons des sujets dont nous parlons rarement ouvertement :<br>• Le pouvoir et l'influence dont nous disposons déjà, sans toujours en mesurer la portée.<br>• Les questions à se poser avant d'accepter un poste de direction.<br>• Notre rapport à l'échec et la difficulté à reconnaître qu'un poste ne nous convient plus.<br>• Les raisons pour lesquelles certaines femmes s'éloignent des postes de décision alors qu'elles sont au sommet de leur expérience.<br>• L'importance d'exprimer clairement ses ambitions et d'oser solliciter les bonnes personnes.<br>• La manière dont nous pouvons nous recommander, nous présenter et nous ouvrir des portes mutuellement.<br>• La construction, au fil des années, d'un véritable cercle d'alliés.</p>
+    <p>Cette conversation m'a amenée à revoir certaines de mes propres convictions sur le soutien. Et surtout, à me poser trois questions :</p>
+    <p>Qui serait prêt à se battre pour moi ?<br>Pour qui serais-je prête à me battre ?<br>Et qu'est-ce que je fais aujourd'hui pour construire ces relations ?</p>
+    <p>Chapitres<br>[insérer les chapitres confirmés du montage français, à partir de 00:00]</p>
+    <p>#Leadership #FemmesDirigeantes #Carrière #DerrièreLeSourire</p>
+  </div></div>
+
+  <div class="section-head">French Audio Platforms — Short Description</div>
+  <div class="field"><div class="field-label">Description</div><div class="field-value">
+    <p>Nous passons des années à développer nos compétences et à construire notre crédibilité professionnelle. Mais consacrons-nous autant de temps à bâtir les relations qui nous permettront de réaliser nos ambitions ?</p>
+    <p>Lucy Quist me rejoint pour une conversation sans détour sur le pouvoir, l'influence, notre rapport à l'échec et les alliances que nous construisons tout au long de notre carrière.</p>
+    <p>Une conversation qui m'a amenée à repenser ce que signifie réellement le soutien, même après plusieurs années à la tête d'entreprises.</p>
+    <p>Et si nous avions déjà autour de nous des personnes prêtes à nous ouvrir des portes, sans jamais avoir osé les solliciter ?</p>
+  </div></div>
+
+  <div class="section-head">Resource Link</div>
+  <div class="field"><div class="field-label">Decision</div><div class="field-value">No companion resource. Lucy's three questions close the description if space allows: Who is at my kitchen table? Who will go to battle for me? Who am I there for?</div></div>
+</div>
+
+<!-- ═════════ 6. SOCIAL ═════════ -->
+<div class="tab-panel" id="social">
+  <div class="print-title">6. Social Drafts</div>
+  <div class="field"><div class="field-label">Start Here (Gbemi)</div><div class="field-value alert"><ul><li>Title: You've Built a Career. Have You Built a Power Network? Thumbnail text: WHO WILL FIGHT FOR YOU?</li><li>Put Lucy Quist's name in the YouTube title, description and tags. She is a returning guest.</li><li>Launch leads: LinkedIn (Uche) L1, Instagram Clip 01, YouTube Shorts Clip 06. Different ideas on different platforms.</li><li>Never mention NVIDIA, Jensen or the scandal in any caption. Never name Uche's employer.</li><li>The Vodafone story: it was Lucy who spoke to Uche. Get this right in every caption.</li><li>Not anti-coaching. Never caption the coaching clips as criticism of coaches.</li><li>Wave 1 only in episode week.</li></ul></div></div>
+
+  <div class="section-head">Instagram</div>
+  <div class="field"><div class="field-label">Launch Day Caption (with Clip 01)</div><div class="field-value">Who would call the board for you? Lucy Quist is back, and we're talking about the "kitchen table": the people with influence who will use it on your behalf, in a crisis or when an opportunity comes up. New episode, link in bio. Who's at yours?</div></div>
+  <div class="field"><div class="field-label">Quote Graphic Caption</div><div class="field-value">"Not everybody is your kitchen table." — Lucy Quist</div></div>
+
+  <div class="section-head">Facebook</div>
+  <div class="field"><div class="field-label">Feed Post</div><div class="field-value">Most senior women have a strong support system: friends who understand, family who say come home. Far fewer have people who will use their power on their behalf, in a crisis or when an opportunity comes up. Lucy Quist joins Uche to talk about the difference, and how to build the second kind before you need it.</div></div>
+  <div class="field"><div class="field-label">Community — Early Access (Monday night)</div><div class="field-value">The conversation with Lucy Quist goes public tomorrow. It's yours tonight.</div></div>
+  <div class="field"><div class="field-label">Community — Discussion Prompts</div><div class="field-value">Week 1 (Tuesday): "If something went wrong at work tomorrow, who would call the board for you?"<br><br>Week 2: "Has someone ever offered to back you, and you didn't follow up?"<br><br>Week 3: "How do you introduce the women you respect? Warmth first, or what they can do?"</div></div>
+
+  <div class="section-head">YouTube</div>
+  <div class="field"><div class="field-label">Shorts (Wave 1)</div><div class="field-value">Tuesday: Clip 06 (launch). Wednesday: Clip 02. Friday: Clip 04. Highlights: Smile Moment 01 on Thursday, Smile Moment 02 the following Tuesday. Reserve clips wait for Uche.</div></div>
+  <div class="field"><div class="field-label">Community Prompt</div><div class="field-value">Same prompt as the Facebook community, same day.</div></div>
+
+  <div class="section-head">French: TikTok + French YouTube Shorts</div>
+  <div class="field"><div class="field-label">Episode Week</div><div class="field-value">FR 01 on Tuesday, within 48 hours of the English drop. FR 02 on Thursday. FR 03 on Saturday.</div></div>
+  <div class="field"><div class="field-label">Caption Note</div><div class="field-value">Write captions for the French audience, not as translations of the English ones. Introduce the idea as "un cercle d'alliés prêts à mobiliser leur influence pour vous", then use "cercle d'alliés". Don't diminish emotional support; both Uche and Lucy value it. No reference to NVIDIA or the scandal.</div></div>
+</div>
+
+<!-- ═════════ 7. LINKEDIN ═════════ -->
+<div class="tab-panel" id="linkedin">
+  <div class="print-title">7. LinkedIn Draft</div>
+  <div class="section-head">LinkedIn — Uche Manages Directly</div>
+  <div class="note">Raw material for Uche to rewrite in her own voice. Not for Gbemi to post. One episode post, on launch Tuesday at 8 a.m.: native upload of L1, YouTube link in the comments. Smile Moments are Uche's call, case by case. Ends unresolved. Hashtags: #Leadership #DontLetTheSmileFoolYou.</div>
+  <div class="field"><div class="field-label">Tuesday — Launch Post (native upload of L1)</div><div class="field-value"><p>I've always said that support is not soft. I wrote about it in Beneath the Smile.</p><p>But a recent conversation with Lucy Quist made me think a little differently about what support actually means.</p><p>We spend years developing the experience and credibility to get to certain positions. How much time do we spend building the relationships that will help us realise our ambitions?</p><p>Who is opening doors for you? Who is speaking your name in rooms you're not in? And whose name are you speaking?</p><p>One of the things I enjoyed most about this conversation was that, after all these years, we're both still figuring some of this out.</p></div></div>
+  <div class="field"><div class="field-label">Smile Moment 02 on LinkedIn?</div><div class="field-value">Uche's call. The introductions material suits LinkedIn. If used, it goes the week after launch, so the episode gets two separate posts rather than a crowded feed.</div></div>
+  <div class="note">Revisit after seeing the launch clip.</div>
+</div>
+
+<!-- ═════════ 8. HANDOFF ═════════ -->
+<div class="tab-panel" id="handoff">
+  <div class="print-title">8. Team Handoff</div>
+  <div class="section-head">Team Handoff</div>
+  <div class="field"><div class="field-label">For Tolu</div><div class="field-value">Build the cold open first. Two non-negotiables: the 21:05 to 25:29 cut and the company name at 54:01. Preserve chronology, protect the marked sections, and flag awkward joins rather than cutting more. Deliver L1 first for Tuesday. Send the first cut to Uche before any further cuts.</div></div>
+  <div class="field"><div class="field-label">For Gbemi</div><div class="field-value">Lead every caption with the idea: the difference between people who comfort you and people who use their power for you. No NVIDIA, no Jensen, no scandal, no employer. The Vodafone story credits Lucy. The coaching material is not anti-coaching. Use the three-week community prompts. Wave 1 only in episode week.</div></div>
+  <div class="field"><div class="field-label">French Channel — Derrière le Sourire</div><div class="field-value"><ul>
+    <li><strong>Tolu:</strong> French edit, French chapters, and French clips FR 01 to FR 03 only at first. FR 04 to FR 06 are reserve; produce them only if Uche asks.</li>
+    <li><strong>Gbemi:</strong> French channel uploads and metadata, using the French sections of this sheet as written, not translated from the English. Add "Version anglaise : [lien]" at the bottom of the French description, and "Watch in French: [link]" at the bottom of the English one.</li>
+    <li><strong>Wording check:</strong> whichever of you is the stronger French speaker reads the French title, thumbnail and captions before anything goes out.</li>
+    <li>French Shorts go only on the French channel and TikTok, never on the English channel.</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">Coordination Note</div><div class="field-value">Second episode of January 2027, after "I Stopped Dancing". English drops Tuesday [date TBC]. Community early access Monday night. French clips within 48 hours of the English drop. Uche posts one LinkedIn post, Tuesday at 8 a.m. Smile Moment 02 goes to YouTube Highlights the following week.</div></div>
+  <div class="field"><div class="field-label">Guest Amplification</div><div class="field-value">Before launch, ask Lucy which moment from the conversation she would most like to share, and cut it for her. Deliver her package before launch day: the episode link, her chosen clip (or Clip 01), and the approved thumbnail. Make it easy to share; don't tell her what to say.</div></div>
+  <div class="field"><div class="field-label">Cross-Link</div><div class="field-value">Link Lucy's first episode in the YouTube description, end screen and pinned comment. Her existing audience is an asset.</div></div>
+  <div class="field"><div class="field-label">Success Measures</div><div class="field-value"><ul>
+    <li>Impressions and click-through rate: is the packaging working?</li>
+    <li>First 30-second retention: does the cold open deliver?</li>
+    <li>Average view duration: does the long conversation hold?</li>
+    <li>Retention at the kitchen table definition (about 47:34 raw): do viewers reach the core?</li>
+    <li>Organic watch hours and subscribers gained.</li>
+    <li>Shares and substantive comments, including replies to "who would call the board for you?"</li>
+    <li>Performance against Lucy's first episode.</li>
+    <li>If the episode is promoted, report paid and organic separately.</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">Open Items</div><div class="field-value"><ul>
+    <li>Test WHO WILL FIGHT FOR YOU? at mobile size.</li><li>Link to Lucy's first episode, and its numbers for comparison.</li>
+    <li>Recording date and release date.</li>
+    <li>Confirm how Lucy should be introduced in show notes (current title, if any).</li>
+    <li>MANDATORY: verify the FT article before publication. Reinstatement facts already checked.</li>
+    <li>Check identifiable details in the professional anecdotes (employee survey story, Lucy's pushback story).</li>
+    <li>French version ready before scheduling French clips.</li><li>A Francophone colleague in Cotonou validates the final French wording, especially soutien, alliés and influence.</li><li>Report the FR 01 versus FR 02 comparison to Uche.</li><li>WhatsApp channel: this episode is a strong first piece once Gbemi's channel is live.</li>
+    <li>Confirm the coaching section keeps its nuance after tightening.</li>
+    <li>Uche reviews the first cut before further changes.</li>
+  </ul></div></div>
+
+  <div class="section-head">Forward Notes — For Uche, Not the Team</div>
+  <div class="field"><div class="field-label">Future Episode Seeds</div><div class="field-value"><ul>
+    <li>The coaching cliff: a guest who left the C-suite and chose something other than coaching.</li>
+    <li>"A system that's willing me to succeed": how to read an organisation before you say yes.</li>
+    <li>How women introduce and position each other.</li>
+    <li>Lucy's US CEO friend who has had a kitchen table for years: how it works in practice.</li>
+    <li>Asking for help at this level, and why we hate it.</li>
+  </ul></div></div>
+  <div class="field"><div class="field-label">Leadership Infrastructure — Notes for the Book</div><div class="field-value">Support floor: support has two layers, emotional support and people with power who will use it for you. Beneath the Smile covers the first; this conversation names the second and the reciprocity it depends on. Growth floor: the kitchen table needs a personal roadmap behind it. You can't ask people to open doors if you haven't said which doors you want.</div></div>
+</div>
+
+<div class="footer">The Smile Collective · Don't Let The Smile Fool You · Post-Recording Capture Sheet</div>
 </div>
 
 <script>
-function sortCards(btn, mode) {
-  document.querySelectorAll('.sort-btn').forEach(function(b){ b.classList.remove('active'); });
+function showTab(btn, id) {
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
   btn.classList.add('active');
-  var bySeries = document.getElementById('by-series');
-  var byDate = document.getElementById('by-date');
-  if (mode === 'series') { bySeries.style.display = 'block'; byDate.style.display = 'none'; return; }
-  var cards = Array.prototype.slice.call(bySeries.querySelectorAll('.episode-card'));
-  cards.sort(function(a, b) {
-    var d = a.getAttribute('data-date').localeCompare(b.getAttribute('data-date'));
-    return mode === 'newest' ? -d : d;
-  });
-  byDate.innerHTML = '';
-  cards.forEach(function(c) {
-    var copy = c.cloneNode(true);
-    var tag = document.createElement('span');
-    tag.className = 'ep-series';
-    tag.textContent = c.getAttribute('data-series');
-    copy.querySelector('.ep-num').insertBefore(tag, copy.querySelector('.ep-num').firstChild);
-    byDate.appendChild(copy);
-  });
-  bySeries.style.display = 'none';
-  byDate.style.display = 'block';
 }
 </script>
-
 </body>
 </html>
